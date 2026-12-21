@@ -1,0 +1,26 @@
+# 张皓然 · Haoran Zhang
+> 我主要做嵌入式运动控制，喜欢把纸上的运动方程写进控制板，再到实机上验证。
+
+## 公开资料
+- [简介与项目](https://deviatedzhr.github.io/profile.md)
+- [项目经历](https://deviatedzhr.github.io/projects.md)
+- [技术能力](https://deviatedzhr.github.io/skills.md)
+- [时间线](https://deviatedzhr.github.io/timeline.md)
+
+## 技术笔记
+- [轮腿机器人控制概览](https://deviatedzhr.github.io/files/quadruped_vmc_position/README.md)
+- [实时控制系统架构](https://deviatedzhr.github.io/files/quadruped_vmc_position/01_architecture.md)
+- [虚拟模型控制与雅可比映射](https://deviatedzhr.github.io/files/quadruped_vmc_position/02_VMC.md)
+- [关节位置控制](https://deviatedzhr.github.io/files/quadruped_vmc_position/03_position_control.md)
+- [轮腿与麦轮运动学](https://deviatedzhr.github.io/files/quadruped_vmc_position/04_kinematics.md)
+- [底盘运动模式](https://deviatedzhr.github.io/files/quadruped_vmc_position/05_motion_modes.md)
+- [旋转倒立摆强化学习详解](https://deviatedzhr.github.io/files/rl_pendulum_cylinder/RL_%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E8%AF%A6%E8%A7%A3.md)
+- [Go2 四足步态控制与 CPG-RL 复现](https://deviatedzhr.github.io/files/go2/cpg-rl.md)
+- [完整形态技术方案](https://deviatedzhr.github.io/notes/rm-full-scheme.md)
+- [轮腿 VMC 控制设计](https://deviatedzhr.github.io/notes/wheel-vmc-design.md)
+- [四足机器人运动学分析](https://deviatedzhr.github.io/notes/quad-kinematics.md)
+- [四足机器人雅可比矩阵静力学](https://deviatedzhr.github.io/notes/quad-jacobian.md)
+- [四足机器人动力学分析](https://deviatedzhr.github.io/notes/quad-dynamics.md)
+- [电控软件新生第一阶段适应性任务](https://deviatedzhr.github.io/notes/rm-induction-first-stage.md)
+- [CubeMX + Git 入门考核](https://deviatedzhr.github.io/notes/rm-induction-cubemx-git.md)
+- [从足端力到电机指令](https://deviatedzhr.github.io/blog/switch.md)

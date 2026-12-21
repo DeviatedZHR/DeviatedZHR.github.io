@@ -1,22 +1,5 @@
-# Quadruped Robot
+# 四轮足机器人运动控制
 
-This project focuses on modeling and control of a quadruped robot.
+在同一套轮腿底盘上，按运动模式切换关节位置控制和虚拟模型控制。
 
-## Structure
-
-Each leg has:
-
-- 2 joint motors
-- 1 wheel motor
-
-## Features
-
-- Kinematics modeling
-- Motion control
-- Wheel-leg locomotion
-
-## Video
-
-<video controls width="700">
-  <source src="../assets/videos/quadruped.mp4">
-</video>
+[项目主页](https://deviatedzhr.github.io/projects/quadruped_vmc_position.html) · [技术文档](../files/quadruped_vmc_position/README.md)

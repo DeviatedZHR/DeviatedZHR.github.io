@@ -1,22 +1,7 @@
-* Home
-  * [Introduction](/)
-
-* CV
-  * [Curriculum Vitae](cv/cv.md)
-
-* Projects
-  * [Quadruped Robot](projects/quadruped.md)
-  * [RL Inverted Pendulum](projects/rl_pendulum.md)
-
-* Notes
-  * Reinforcement Learning
-    * [PPO](notes/rl/ppo.md)
-
-  * SLAM
-    * [SLAM Notes](notes/slam/slam_notes.md)
-
-  * Robotics
-    * [Kinematics](notes/robotics/kinematics.md)
-
-* Blog
-  * [First Post](blog/first_post.md)
+- [首页](index.html)
+- [项目](projects.html)
+- [笔记](notes.html)
+- [博客](blog.html)
+- [关于](about.html)
+- [简历](cv.html)
+- [公开档案](profile.md)

@@ -1,137 +1,23 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>Reinforcement Learning · 强化学习 · DeviatedZHR</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotary inverted pendulum · Haoran Zhang</title>
+<meta name="description" content="Rotary inverted pendulum · 张皓然的机器人运动控制、嵌入式开发与仿真实验笔记">
+<link rel="canonical" href="https://deviatedzhr.github.io/projects/reinforcement_learning.html">
+<link rel="alternate" type="application/rss+xml" title="DeviatedZHR" href="../feed.xml">
+<link rel="icon" href="../img/avatar.png">
+<link rel="stylesheet" href="../css/style.css">
+<script>try{if(localStorage.getItem('dzhr-theme')==='light') document.documentElement.dataset.theme='light'}catch{}</script>
+<script defer src="../assets/site.js"></script>
 </head>
-
-<body data-theme="dark">
-  <div class="page-shell">
-    <header class="nav">
-      <div class="nav-inner">
-        <a href="../index.html" class="nav-brand">
-          <span class="nav-brand-mark"><span></span></span>
-          <span>DeviatedZHR</span>
-        </a>
-        <div class="nav-links">
-          <a href="../index.html" class="nav-link"><span>Home · 首页</span></a>
-          <a href="../about.html" class="nav-link"><span>About · 关于</span></a>
-          <a href="../notes.html" class="nav-link"><span>Notes · 笔记</span></a>
-          <a href="../projects.html" class="nav-link nav-link-active"><span>Projects · 项目</span></a>
-          <a href="../cv.html" class="nav-link nav-link-pill"><span>CV &amp; Files · 简历</span></a>
-          <a href="../blog.html" class="nav-link"><span>Blog · 博客</span></a>
-          <button type="button" class="theme-toggle" id="theme-toggle">
-            <span class="theme-toggle-knob"></span>
-            <span class="theme-toggle-label">Dark</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="page-main">
-      <div class="page-inner page-inner-wide">
-        <section class="panel">
-          <div class="panel-header">
-            <div>
-              <div class="panel-chip">Projects · 项目</div>
-              <h1 class="panel-title">Reinforcement Learning · 强化学习</h1>
-              <p class="panel-subtitle">
-                RL-based control for classic systems: inverted pendulum, cart-pole, etc.<br>
-                基于强化学习的经典系统控制：倒立摆、小车摆等。
-              </p>
-            </div>
-          </div>
-
-          <div class="card-list">
-            <article class="card">
-              <div class="card-content">
-                <div class="card-badge-row">
-                  <span class="chip chip-strong">MuJoCo</span>
-                  <span class="chip">Inverted pendulum on cylinder</span>
-                </div>
-                <h2 class="card-title">
-                  <a href="rl_pendulum_cylinder.html">圆柱倒立摆的强化学习控制</a>
-                </h2>
-                <p class="card-meta">
-                  RL control for inverted pendulum on a cylinder. Includes learning docs, code, and MuJoCo demo.<br>
-                  圆柱上的倒立摆强化学习控制，包含学习文档、代码与 MuJoCo 仿真演示。
-                </p>
-                <div class="btn-row">
-                  <a class="btn btn-primary" href="rl_pendulum_cylinder.html">
-                    <span class="btn-icon-dot"></span>
-                    <span>进入 / Enter</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- 预留接口：可在此添加更多强化学习子模块 -->
-            <!-- <article class="card">...</article> -->
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <footer class="page-footer">
-      <span>© <span id="year-span"></span> DeviatedZHR.</span>
-      <span class="muted">Reinforcement Learning · 强化学习</span>
-    </footer>
-  </div>
-
-  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
-
-  <script>
-    (function () {
-      const root = document.body;
-      const storedTheme = window.localStorage.getItem("dzhr-theme");
-      if (storedTheme === "light" || storedTheme === "dark") {
-        root.setAttribute("data-theme", storedTheme);
-      }
-
-      const toggle = document.getElementById("theme-toggle");
-      const label = toggle ? toggle.querySelector(".theme-toggle-label") : null;
-
-      function currentTheme() {
-        return root.getAttribute("data-theme") === "light" ? "light" : "dark";
-      }
-
-      function applyTheme(theme) {
-        root.setAttribute("data-theme", theme);
-        if (label) {
-          label.textContent = theme === "light" ? "Light" : "Dark";
-        }
-        window.localStorage.setItem("dzhr-theme", theme);
-      }
-
-      if (toggle) {
-        toggle.addEventListener("click", function () {
-          const next = currentTheme() === "light" ? "dark" : "light";
-          applyTheme(next);
-        });
-        applyTheme(currentTheme());
-      }
-
-      const scrollTop = document.getElementById("scroll-top");
-      if (scrollTop) {
-        window.addEventListener("scroll", function () {
-          if (window.scrollY > 160) {
-            scrollTop.classList.add("scroll-top-visible");
-          } else {
-            scrollTop.classList.remove("scroll-top-visible");
-          }
-        });
-        scrollTop.addEventListener("click", function () {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      }
-
-      const yearSpan = document.getElementById("year-span");
-      if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-      }
-    })();
-  </script>
-</body>
-</html>
+<body id="top" class="projects">
+<header><nav aria-label="主导航">
+<a class="brand" href="../index.html"><img src="../img/avatar.png" width="36" height="36" alt="">DeviatedZHR</a>
+<div class="links"><a href="../index.html">首页</a><a href="../projects.html" aria-current="page">项目</a><a href="../notes.html">笔记</a><a href="../blog.html">博客</a><a href="../about.html">关于</a><a href="../cv.html">简历</a></div>
+<button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button>
+</nav></header>
+<main><div class="intro"><small>Projects</small><h1>Rotary inverted pendulum</h1></div><a class="row" href="rl_pendulum_cylinder.html"><div><h3>旋转倒立摆平衡控制</h3><p>在 MuJoCo 里训练旋臂平衡策略，观察摆角、旋臂漂移和动作变化之间的关系。</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="row" href="go2_cpg_rl.html"><div><h3>Go2 四足步态控制</h3><p>用 PPO 调节四条腿的节律与步幅，在 MuJoCo 中观察对角小跑的前进与侧偏。</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><div class="heading"><h2>相关笔记</h2></div><a class="row" href="../notes.html#note=ppo"><div><h3>旋转倒立摆强化学习详解</h3><p>PPO · MuJoCo</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="row" href="../notes.html#note=go2-cpg"><div><h3>Go2 四足步态控制与 CPG-RL 复现</h3><p>CPG-RL · Go2 · PPO</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></main>
+<footer><span>© 2026 张皓然 · Haoran Zhang</span><a href="https://github.com/DeviatedZHR">GitHub ↗</a><a href="../profile.md">公开档案</a><a href="../feed.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

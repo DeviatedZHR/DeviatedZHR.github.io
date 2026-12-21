@@ -1,168 +1,74 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>About · DeviatedZHR</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于张皓然 · Haoran Zhang</title>
+<meta name="description" content="关于张皓然 · 张皓然的机器人运动控制、嵌入式开发与仿真实验笔记">
+<link rel="canonical" href="https://deviatedzhr.github.io/about.html">
+<link rel="alternate" type="application/rss+xml" title="DeviatedZHR" href="feed.xml">
+<link rel="icon" href="img/avatar.png">
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(localStorage.getItem('dzhr-theme')==='light') document.documentElement.dataset.theme='light'}catch{}</script>
+<script defer src="assets/site.js"></script>
 </head>
+<body id="top" class="about">
+<header><nav aria-label="主导航">
+<a class="brand" href="index.html"><img src="img/avatar.png" width="36" height="36" alt="">DeviatedZHR</a>
+<div class="links"><a href="index.html">首页</a><a href="projects.html">项目</a><a href="notes.html">笔记</a><a href="blog.html">博客</a><a href="about.html" aria-current="page">关于</a><a href="cv.html">简历</a></div>
+<button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button>
+</nav></header>
+<main><div class="intro"><small>About / Haoran Zhang</small><h1>关于我</h1><p>我是张皓然，哈尔滨工业大学（威海）机器人工程专业本科生，已获推免资格，拟到哈尔滨工业大学机器人研究所继续深造。</p></div><p>我主要做嵌入式运动控制，喜欢把纸上的运动方程写进控制板，再到实机上验证。我也在用 MuJoCo 研究学习算法的控制效果。</p>
+<div class="actions"><a class="button primary" href="cv.html">查看简历 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><button class="button" data-copy="profile">复制公开档案</button><a class="button" href="profile.md" download>下载 Markdown ↓</a></div>
+<details><summary>查看可供 AI 读取的公开资料</summary><pre id="profile"># 张皓然 · Haoran Zhang
+更新于 2026-12-22
 
-<body data-theme="dark">
-  <div class="page-shell">
-    <header class="nav">
-      <div class="nav-inner">
-        <a href="index.html" class="nav-brand">
-          <span class="nav-brand-mark"><span></span></span>
-          <span>DeviatedZHR</span>
-        </a>
-        <div class="nav-links">
-          <a href="index.html" class="nav-link"><span>Home · 首页</span></a>
-          <a href="about.html" class="nav-link nav-link-active"><span>About · 关于</span></a>
-          <a href="notes.html" class="nav-link"><span>Notes · 笔记</span></a>
-          <a href="projects.html" class="nav-link"><span>Projects · 项目</span></a>
-          <a href="cv.html" class="nav-link nav-link-pill"><span>CV &amp; Files · 简历</span></a>
-          <a href="blog.html" class="nav-link"><span>Blog · 博客</span></a>
-          <button type="button" class="theme-toggle" id="theme-toggle">
-            <span class="theme-toggle-knob"></span>
-            <span class="theme-toggle-label">Dark</span>
-          </button>
-        </div>
-      </div>
-    </header>
+我是张皓然，哈尔滨工业大学（威海）机器人工程专业本科生，已获推免资格，拟到哈尔滨工业大学机器人研究所继续深造。
 
-    <main class="page-main">
-      <div class="page-inner page-inner-wide">
-        <section class="panel">
-          <div class="panel-header">
-            <div>
-              <div class="panel-chip">About · 关于我</div>
-              <h1 class="panel-title">Haoran Zhang</h1>
-              <p class="panel-subtitle">Robotics · Control · Learning Algorithms · 机器人控制与学习</p>
-            </div>
-          </div>
+我主要做嵌入式运动控制，喜欢把纸上的运动方程写进控制板，再到实机上验证。
 
-          <div class="grid-2">
-            <div>
-              <h2 class="page-section-title">Profile · 简介</h2>
-              <p class="page-lead">
-                I am Haoran Zhang, a robotics engineering student focusing on intelligent control of
-                physical systems. My interests lie in quadruped locomotion, motion planning, and
-                reinforcement learning for real-world robots.<br>
-                我是张皓然，一名机器人专业的学生，主要关注实际物理系统的智能控制，对四足机器人运动控制、
-                运动规划以及强化学习在真实机器人上的落地实践都比较感兴趣。
-              </p>
+- 当前工作：重装机器人主从遥操作本科毕业设计（在研）
+- 荣誉：2025 年国家奖学金
+- [个人网站](https://deviatedzhr.github.io/) · [GitHub](https://github.com/DeviatedZHR)
 
-              <div class="page-section-title">Current focus · 当前方向</div>
-              <p class="muted">
-                Designing controllers that can bridge the gap between simulation and real hardware,
-                and building practical tools that make robotics experiments easier to reproduce.<br>
-                希望设计出既能在仿真中学习、又能可靠迁移到真实机器人的控制方法，同时搭建更易复现实验的工具链。
-              </p>
+## 技术能力
 
-              <div class="pill-row">
-                <div class="pill">
-                  <span class="pill-dot"></span>
-                  Robotics engineering · 机器人工程
-                </div>
-                <div class="pill">
-                  <span class="pill-dot"></span>
-                  Robot learning · 机器人学习
-                </div>
-                <div class="pill">
-                  <span class="pill-dot"></span>
-                  Control &amp; planning · 控制与规划
-                </div>
-              </div>
-            </div>
+- [嵌入式开发](https://deviatedzhr.github.io/projects/quadruped_vmc_position.html)：C/C++、STM32H7、RT-Thread、CAN 与 UART 通信、电机控制
 
-            <div>
-              <h2 class="page-section-title">Education · 教育背景</h2>
-              <p>
-                <strong>Harbin Institute of Technology (Weihai)</strong> · 哈尔滨工业大学（威海）<br>
-                Ocean Engineering College · 海洋工程学院<br>
-                Major in Robotics Engineering · 机器人工程专业<br>
-                <span class="muted">Undergraduate, Year 3 · 本科大三在读</span>
-              </p>
-              <p class="muted">
-                Main courses include mechanism theory, mechanical design, fundamentals of electromechanical system control, robotics kinematics and dynamics, and robot mechanisms. I have also taken electives in deep learning and reinforcement learning.<br>
-                主要课程包括机械原理、机械设计、机电系统控制基础、机器人运动学与动力学、机器人机构学，并辅修深度学习与强化学习。
-              </p>
+- [机器人运动控制](https://deviatedzhr.github.io/projects/quadruped_vmc_position.html)：正逆运动学、雅可比矩阵、VMC 与关节位置控制
 
-              <h2 class="page-section-title">Skills · 能力</h2>
-              <ul>
-                <li>Python for robotics, simulation and tooling · 机器人仿真与工具开发</li>
-                <li>ROS / ROS2 ecosystem · ROS 生态</li>
-                <li>Reinforcement learning for control · 强化学习控制</li>
-                <li>Robot kinematics &amp; dynamics · 机器人运动学与动力学</li>
-                <li>Experiment tooling and visualization · 实验工具与可视化</li>
-                <li>SolidWorks basics · SolidWorks 基础</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
+- [机械臂遥操作](https://deviatedzhr.github.io/projects/teleoperation.html)：主从关节映射、联合标定与限位设计（在研）
 
-    <footer class="page-footer">
-      <span>© <span id="year-span"></span> DeviatedZHR.</span>
-      <span class="muted">About · 关于 · 机器人与研究背景</span>
-    </footer>
-  </div>
+- [仿真与机器人学习](https://deviatedzhr.github.io/projects/go2_cpg_rl.html)：Python、MuJoCo、PPO、CPG 步态与倒立摆平衡控制
 
-  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
+## 项目与个人贡献
 
-  <script>
-    (function () {
-      const root = document.body;
-      const storedTheme = window.localStorage.getItem("dzhr-theme");
-      if (storedTheme === "light" || storedTheme === "dark") {
-        root.setAttribute("data-theme", storedTheme);
-      }
+### [四轮足机器人运动控制](https://deviatedzhr.github.io/projects/quadruped_vmc_position.html) · 实机项目
 
-      const toggle = document.getElementById("theme-toggle");
-      const label = toggle ? toggle.querySelector(".theme-toggle-label") : null;
+负责轮腿底盘控制开发，在 STM32H7 与 RT-Thread 上实现足端运动解算、姿态反馈与关节控制。
 
-      function currentTheme() {
-        return root.getAttribute("data-theme") === "light" ? "light" : "dark";
-      }
+公开资料包含控制原理和关键代码摘录。完整工程归战队内部使用，摘录无法单独编译或直接驱动实机。
 
-      function applyTheme(theme) {
-        root.setAttribute("data-theme", theme);
-        if (label) {
-          label.textContent = theme === "light" ? "Light" : "Dark";
-        }
-        window.localStorage.setItem("dzhr-theme", theme);
-      }
+### [重装机器人主从遥操作](https://deviatedzhr.github.io/projects/teleoperation.html) · 毕业设计 · 在研
 
-      if (toggle) {
-        toggle.addEventListener("click", function () {
-          const next = currentTheme() === "light" ? "dark" : "light";
-          applyTheme(next);
-        });
-        applyTheme(currentTheme());
-      }
+我的本科毕业设计围绕主手采集、关节映射和从端执行展开。当前重点是统一各关节的零位、方向与有效行程。
 
-      const scrollTop = document.getElementById("scroll-top");
-      if (scrollTop) {
-        window.addEventListener("scroll", function () {
-          if (window.scrollY > 160) {
-            scrollTop.classList.add("scroll-top-visible");
-          } else {
-            scrollTop.classList.remove("scroll-top-visible");
-          }
-        });
-        scrollTop.addEventListener("click", function () {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      }
+目前公开设计方案与验证计划。联合标定、轨迹跟踪和装配任务的实测数据待整理。
 
-      const yearSpan = document.getElementById("year-span");
-      if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-      }
-    })();
-  </script>
+### [旋转倒立摆平衡控制](https://deviatedzhr.github.io/projects/rl_pendulum_cylinder.html) · 仿真实验
 
-</body>
-</html>
+我搭建了旋转倒立摆仿真环境，设计观测量和奖励函数，并整理 PPO 训练、推理及传统控制脚本。
+
+PPO 脚本验证直立附近的平衡。传统控制脚本另含起摆逻辑，两者的初始条件不同，暂不据此比较性能。
+
+### [Go2 四足步态控制](https://deviatedzhr.github.io/projects/go2_cpg_rl.html) · 仿真复现
+
+我在 MuJoCo 中复现了 Go2 的 CPG-RL 控制，并与自己实现的多方向速度跟踪方案做了代码级对照。
+
+本页记录一次前向行走策略的仿真回放。两套实现的任务、动作空间和逆解方法不同，尚未做同条件性能比较。
+
+[成长时间线](https://deviatedzhr.github.io/timeline.md) · [技术文档索引](https://deviatedzhr.github.io/llms.txt)</pre><a href="llms.txt">完整文档索引 ↗</a></details>
+<div class="columns"><section><div class="heading"><h2>成长经历</h2></div><article class="event"><small>2026.09 至今</small><h3>主从遥操作与推免</h3><p>开展重装机器人主从遥操作毕业设计，拟于 2027 年进入哈尔滨工业大学机器人研究所。</p></article><article class="event"><small>2026.05</small><h3>RoboMaster 北部赛区</h3><p>哈尔滨工业大学（威海）HERO 战队获北部赛区季军。</p></article><article class="event"><small>2026.02</small><h3>南京大学具身智能冬令营</h3><p>参与 LaViRA 视觉语言导航框架复现，负责多模态模型调用和导航流程分析，所在小组获优秀小组。</p></article><article class="event"><small>2025</small><h3>轮腿底盘与电控</h3><p>参与 HERO 战队机器人研发和比赛，负责轮腿底盘运动控制相关工作。</p></article><article class="event"><small>2024.10</small><h3>加入 HERO 战队</h3><p>参与电控研发，担任英雄机器人组组长，推进轮腿底盘控制开发。</p></article><article class="event"><small>2023.09</small><h3>哈尔滨工业大学（威海）</h3><p>就读海洋工程学院机器人工程专业，学习机构学、机电系统控制和机器人运动学。</p></article><div class="heading"><h2>荣誉</h2></div><p>2025 年国家奖学金</p><p>2024、2025 年人民奖学金一等奖</p><p>2024 年全国大学生数学建模竞赛山东省一等奖</p></section>
+<section><div class="heading"><h2>技术实践</h2></div><a class="row" href="projects/quadruped_vmc_position.html"><div><h3>嵌入式开发</h3><p>C/C++、STM32H7、RT-Thread、CAN 与 UART 通信、电机控制</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="row" href="projects/quadruped_vmc_position.html"><div><h3>机器人运动控制</h3><p>正逆运动学、雅可比矩阵、VMC 与关节位置控制</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="row" href="projects/teleoperation.html"><div><h3>机械臂遥操作</h3><p>主从关节映射、联合标定与限位设计（在研）</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="row" href="projects/go2_cpg_rl.html"><div><h3>仿真与机器人学习</h3><p>Python、MuJoCo、PPO、CPG 步态与倒立摆平衡控制</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></section></div></main>
+<footer><span>© 2026 张皓然 · Haoran Zhang</span><a href="https://github.com/DeviatedZHR">GitHub ↗</a><a href="profile.md">公开档案</a><a href="feed.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

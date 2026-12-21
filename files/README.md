@@ -1,5 +1,3 @@
-# Files · 文件
+# 公开资料
 
-此目录用于存放可公开分享的文件。
-
-- **战队介绍 PDF**：将 PDF 文件（如 `team_intro.pdf`）放入此目录后，在 `projects.html` 中设置 `window.TEAM_INTRO_PDF_PATH = "files/team_intro.pdf"` 即可在项目页展示。
+[战队介绍](team_intro.pdf) · [Go2 步态复现](go2/cpg-rl.md) · [四轮足控制](quadruped_vmc_position/README.md) · [旋转倒立摆](rl_pendulum_cylinder/RL_强化学习详解.md)

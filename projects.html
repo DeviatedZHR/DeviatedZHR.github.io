@@ -1,291 +1,41 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>Projects · DeviatedZHR</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目作品集 · Haoran Zhang</title>
+<meta name="description" content="项目作品集 · 张皓然的机器人运动控制、嵌入式开发与仿真实验笔记">
+<link rel="canonical" href="https://deviatedzhr.github.io/projects.html">
+<link rel="alternate" type="application/rss+xml" title="DeviatedZHR" href="feed.xml">
+<link rel="icon" href="img/avatar.png">
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(localStorage.getItem('dzhr-theme')==='light') document.documentElement.dataset.theme='light'}catch{}</script>
+<script defer src="assets/site.js"></script>
 </head>
-
-<body data-theme="dark">
-  <div class="page-shell">
-    <header class="nav">
-      <div class="nav-inner">
-        <a href="index.html" class="nav-brand">
-          <span class="nav-brand-mark"><span></span></span>
-          <span>DeviatedZHR</span>
-        </a>
-        <div class="nav-links">
-          <a href="index.html" class="nav-link"><span>Home · 首页</span></a>
-          <a href="about.html" class="nav-link"><span>About · 关于</span></a>
-          <a href="notes.html" class="nav-link"><span>Notes · 笔记</span></a>
-          <a href="projects.html" class="nav-link nav-link-active"><span>Projects · 项目</span></a>
-          <a href="cv.html" class="nav-link nav-link-pill"><span>CV &amp; Files · 简历</span></a>
-          <a href="blog.html" class="nav-link"><span>Blog · 博客</span></a>
-          <button type="button" class="theme-toggle" id="theme-toggle">
-            <span class="theme-toggle-knob"></span>
-            <span class="theme-toggle-label">Dark</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="page-main">
-      <div class="page-inner page-inner-wide">
-        <section class="panel">
-          <div class="panel-header">
-            <div>
-              <div class="panel-chip">Projects · 项目</div>
-              <h1 class="panel-title">Selected robotics projects · 精选机器人项目</h1>
-              <p class="panel-subtitle">
-                From quadruped locomotion to classic control problems.<br>
-                从四足机器人步态控制到经典控制问题的一些代表性项目。
-              </p>
-            </div>
-          </div>
-
-          <div class="card-list">
-            <article class="card">
-              <div class="card-content">
-                <div class="card-badge-row">
-                  <span class="chip chip-strong">Quadruped robot · 四足机器人</span>
-                  <span class="chip">Locomotion control · 运动控制</span>
-                  <span class="chip">Simulation &amp; real · 仿真与实物</span>
-                </div>
-                <h2 class="card-title">
-                  <a href="projects/quadruped.html">Legged robot control &amp; gait design · 腿足机器人控制与步态设计</a>
-                </h2>
-                <p class="card-meta">
-                  Exploration of trot / pace gaits, contact planning, and controllers that can be
-                  transferred from simulation to real quadruped hardware.<br>
-                  探索对角小跑/同侧步态、接触规划，以及可从仿真迁移到真实四足硬件的控制器。
-                </p>
-                <div class="btn-row">
-                  <a class="btn btn-primary" href="projects/quadruped.html">
-                    <span class="btn-icon-dot"></span>
-                    <span>进入 / Enter</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <article class="card">
-              <div class="card-content">
-                <div class="card-badge-row">
-                  <span class="chip chip-strong">RL control · 强化学习控制</span>
-                  <span class="chip">Classic system · 经典系统</span>
-                </div>
-                <h2 class="card-title">
-                  <a href="projects/reinforcement_learning.html">Reinforcement learning · 强化学习</a>
-                </h2>
-                <p class="card-meta">
-                  Comparing classical controllers (LQR, PID) with RL-based policies for swing-up and
-                  stabilization of classic control systems.<br>
-                  比较经典控制器（LQR、PID）与基于强化学习的策略，用于经典控制系统的起摆与平衡控制。
-                </p>
-                <div class="btn-row">
-                  <a class="btn btn-primary" href="projects/reinforcement_learning.html">
-                    <span class="btn-icon-dot"></span>
-                    <span>进入 / Enter</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-          </div>
-
-          <!-- 战队介绍 PDF 配置：将 PDF 放入 files/ 目录后，在此填写路径即可展示，留空则不显示 -->
-          <script>
-            window.TEAM_INTRO_PDF_PATH = "files/team_intro.pdf";
-          </script>
-
-          <div class="page-section-title" style="margin-top: 22px;">RoboMaster · RoboMaster 专栏</div>
-          <p class="page-section-subtitle">
-            Information about the RoboMaster competition, my team, and related videos / write-ups.<br>
-            这里集中放置 RoboMaster 官方信息、战队介绍、比赛视频以及与比赛相关的文章。
-          </p>
-
-          <div class="card-list">
-            <article class="card">
-              <div class="card-content">
-                <div class="card-badge-row">
-                  <span class="chip chip-strong">Official · 官方</span>
-                  <span class="chip">Competition · 竞赛</span>
-                </div>
-                <h2 class="card-title">
-                  <a href="https://www.robomaster.com" target="_blank" rel="noreferrer">
-                    RoboMaster 官方网站 · Official site
-                  </a>
-                </h2>
-                <p class="card-meta">
-                  Official information about the RoboMaster competition: rules, game manuals and
-                  news.<br>
-                  RoboMaster 官方赛事信息，包括规则手册、赛题介绍与相关新闻。
-                </p>
-              </div>
-            </article>
-
-            <article class="card" id="team-intro-pdf-card" style="display: none;">
-              <div class="card-content">
-                <div class="card-badge-row">
-                  <span class="chip chip-strong">Team · 战队</span>
-                  <span class="chip">PDF</span>
-                </div>
-                <h2 class="card-title">战队介绍 · Team intro (PDF)</h2>
-                <p class="card-meta">
-                  战队介绍文档，可在下方预览或下载。<br>
-                  Team introduction document, view below or download.
-                </p>
-                <div class="cv-viewer" style="margin-top:8px; max-height:540px;">
-                  <iframe id="team-pdf-iframe" class="cv-iframe" style="min-height:480px; border-radius:10px;" title="战队介绍 PDF"></iframe>
-                  <div class="cv-viewer-fallback muted">
-                    若预览失败，请 <a id="team-pdf-download" href="#" target="_blank" rel="noreferrer">点击此处下载</a> 或在新标签页中打开。
-                  </div>
-                </div>
-                <div class="btn-row" style="margin-top:10px;">
-                  <a class="btn btn-primary" id="team-pdf-open-btn" href="#" target="_blank" rel="noreferrer">
-                    <span class="btn-icon-dot"></span>
-                    <span>在新标签页中打开 / Open in new tab</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <article class="card">
-              <div class="card-content">
-                <div class="card-badge-row">
-                  <span class="chip chip-strong">Team · 战队</span>
-                  <span class="chip">Profile · 主页</span>
-                </div>
-                <h2 class="card-title">
-                  <a href="https://space.bilibili.com/208915710?spm_id_from=333.1387.follow.user_card.click" target="_blank" rel="noreferrer">
-                    战队介绍 · Team profile (Bilibili)
-                  </a>
-                </h2>
-                <p class="card-meta">
-                  Bilibili homepage of our RoboMaster team, including team intro, highlight videos
-                  and other media.<br>
-                  战队在 B 站上的主页，包含战队介绍、宣传视频和其它相关内容。
-                </p>
-              </div>
-            </article>
-
-            <article class="card">
-              <div class="card-content">
-                <div class="card-badge-row">
-                  <span class="chip chip-strong">Videos · 视频</span>
-                  <span class="chip">Bilibili</span>
-                </div>
-                <h2 class="card-title">
-                  <a href="projects/robomaster_matches.html" target="_blank" rel="noreferrer">
-                    比赛视频 · Match highlights (Bilibili)
-                  </a>
-                </h2>
-                <p class="card-meta">
-                  A dedicated page collecting RMUC 2025 match replays where Harbin Institute of
-                  Technology (Weihai) participated, with Bilibili preview players where possible.<br>
-                  汇总 2025 年 RMUC 中哈尔滨工业大学（威海）参与的比赛回放，并尽量提供 B 站在线预览。
-                </p>
-              </div>
-            </article>
-
-            <article class="card">
-              <div class="card-content">
-                <div class="card-badge-row">
-                  <span class="chip chip-strong">Blog · 博客</span>
-                  <span class="chip">Linked notes · 技术文档</span>
-                </div>
-                <h2 class="card-title">
-                  <a href="blog.html">
-                    完整形态技术方案 · Full-shape technical scheme
-                  </a>
-                </h2>
-                <p class="card-meta">
-                  Links to RoboMaster-related technical write-ups such as the full-shape technical
-                  scheme, hosted either on Yuque or mirrored as Markdown under the Blog module.<br>
-                  指向 RoboMaster 相关的技术文档，如“完整形态技术方案”等，可托管在语雀或以 Markdown 形式在 Blog 中展示。
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <footer class="page-footer">
-      <span>© <span id="year-span"></span> DeviatedZHR.</span>
-      <span class="muted">Projects · 项目 · 机器人实验与演示</span>
-    </footer>
-  </div>
-
-  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
-
-  <script>
-    (function () {
-      const root = document.body;
-      const storedTheme = window.localStorage.getItem("dzhr-theme");
-      if (storedTheme === "light" || storedTheme === "dark") {
-        root.setAttribute("data-theme", storedTheme);
-      }
-
-      const toggle = document.getElementById("theme-toggle");
-      const label = toggle ? toggle.querySelector(".theme-toggle-label") : null;
-
-      function currentTheme() {
-        return root.getAttribute("data-theme") === "light" ? "light" : "dark";
-      }
-
-      function applyTheme(theme) {
-        root.setAttribute("data-theme", theme);
-        if (label) {
-          label.textContent = theme === "light" ? "Light" : "Dark";
-        }
-        window.localStorage.setItem("dzhr-theme", theme);
-      }
-
-      if (toggle) {
-        toggle.addEventListener("click", function () {
-          const next = currentTheme() === "light" ? "dark" : "light";
-          applyTheme(next);
-        });
-        applyTheme(currentTheme());
-      }
-
-      const scrollTop = document.getElementById("scroll-top");
-      if (scrollTop) {
-        window.addEventListener("scroll", function () {
-          if (window.scrollY > 160) {
-            scrollTop.classList.add("scroll-top-visible");
-          } else {
-            scrollTop.classList.remove("scroll-top-visible");
-          }
-        });
-        scrollTop.addEventListener("click", function () {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      }
-
-      const yearSpan = document.getElementById("year-span");
-      if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-      }
-
-      // 战队介绍 PDF：若 TEAM_INTRO_PDF_PATH 已配置，则显示预览
-      const pdfPath = window.TEAM_INTRO_PDF_PATH || "";
-      const pdfCard = document.getElementById("team-intro-pdf-card");
-      const pdfIframe = document.getElementById("team-pdf-iframe");
-      const pdfDownload = document.getElementById("team-pdf-download");
-      const pdfOpenBtn = document.getElementById("team-pdf-open-btn");
-      if (pdfPath && pdfCard && pdfIframe) {
-        pdfCard.style.display = "block";
-        const fullUrl = (location.origin + "/" + pdfPath.replace(/^\//, "")).replace(/([^:])\/+/g, "$1/");
-        pdfIframe.src = fullUrl;
-        if (pdfDownload) { pdfDownload.href = fullUrl; }
-        if (pdfOpenBtn) { pdfOpenBtn.href = fullUrl; }
-      }
-    })();
-  </script>
-
-</body>
-</html>
+<body id="top" class="projects">
+<header><nav aria-label="主导航">
+<a class="brand" href="index.html"><img src="img/avatar.png" width="36" height="36" alt="">DeviatedZHR</a>
+<div class="links"><a href="index.html">首页</a><a href="projects.html" aria-current="page">项目</a><a href="notes.html">笔记</a><a href="blog.html">博客</a><a href="about.html">关于</a><a href="cv.html">简历</a></div>
+<button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button>
+</nav></header>
+<main><div class="intro"><small>Projects</small><h1>机器人项目</h1><p>轮腿底盘、机械臂遥操作与 MuJoCo 控制实验。</p></div><div class="grid portfolio"><a class="card wheel" href="projects/quadruped_vmc_position.html"><small>01 &nbsp; / &nbsp; 实机项目 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></small><h3>四轮足机器人运动控制</h3><p>在同一套轮腿底盘上，按运动模式切换关节位置控制和虚拟模型控制。</p><div class="tags"><span>STM32H7</span><span>RT-Thread</span><span>VMC</span></div></a><a class="card arm" href="projects/teleoperation.html"><small>02 &nbsp; / &nbsp; 毕业设计 · 在研 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></small><h3>重装机器人主从遥操作</h3><p>用主手关节角驱动从端机械臂，研究取放和装配任务中的标定、跟随与安全限位。</p><div class="tags"><span>主从映射</span><span>关节标定</span><span>STM32H7</span></div></a><a class="card go2" href="projects/go2_cpg_rl.html"><small>03 &nbsp; / &nbsp; 仿真复现 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></small><h3>Go2 四足步态控制</h3><p>用 PPO 调节四条腿的节律与步幅，在 MuJoCo 中观察对角小跑的前进与侧偏。</p><div class="tags"><span>CPG-RL</span><span>MuJoCo</span><span>PPO</span></div></a><a class="card pendulum" href="projects/rl_pendulum_cylinder.html"><small>04 &nbsp; / &nbsp; 仿真实验 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></small><h3>旋转倒立摆平衡控制</h3><p>在 MuJoCo 里训练旋臂平衡策略，观察摆角、旋臂漂移和动作变化之间的关系。</p><div class="tags"><span>MuJoCo</span><span>PPO</span><span>Python</span></div></a></div><section id="hero" class="team-overview">
+<div class="team-lead">
+  <img src="img/hero-field.jpg" alt="RoboMaster 场地上的机器人与基地，来自 HERO 战队介绍">
+  <div><small>RoboMaster / HIT Weihai</small><h2>HERO 竞技机器人队</h2>
+  <p>哈尔滨工业大学（威海）HERO 战队成立于 2015 年。机械、视觉、电控和赛务四个组协作，开发步兵、英雄、工程等不同兵种的机器人。</p>
+  <h3>我的工作 · 2025 赛季</h3>
+  <p>担任英雄机器人组组长，前期负责轮腿底盘控制，后期参与常规底盘维护、运动参数整定和赛场联调。</p></div>
+</div>
+<div class="results"><div><small>2025 · 东部分区赛</small><strong>亚军</strong></div><div><small>2025 · 全国赛</small><strong>全国二等奖</strong></div><div><small>2026 · 北部分区赛</small><strong>季军</strong></div></div>
+<div class="columns"><section><div class="heading"><h2>电控与培训</h2></div>
+<a class="row" href="notes.html#note=wheel-vmc-design"><div><h3>轮腿 VMC 控制设计</h3><p>从建模到 Webots 仿真与实车部署</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+<a class="row" href="projects/quadruped_vmc_position.html"><div><h3>轮腿底盘开发</h3><p>控制架构、虚拟模型控制与代码摘录</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+<a class="row" href="notes.html#note=rm-induction-cubemx-git"><div><h3>CubeMX + Git 入门</h3><p>MPU6050、姿态解算与串口 DMA</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+<a class="row" href="notes.html#note=rm-induction-first-stage"><div><h3>新生电控训练</h3><p>RT-Thread、CAN 与电机闭环控制</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></section>
+<section><div class="heading"><h2>赛场与资料</h2></div>
+<a class="row" href="projects/robomaster_matches.html"><div><h3>2025 赛季回放</h3><p>东部分区赛 8 场 · 全国赛 5 场</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+<a class="row" href="notes.html#note=rm-full-scheme"><div><h3>完整形态技术方案</h3><p>2025 赛季英雄机器人 · 机械、硬件、固件、算法与测试记录</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+<details><summary>战队介绍 · 2026 赛季纳新 PDF</summary><p><a href="files/team_intro.pdf" target="_blank" rel="noopener">单独打开 PDF ↗</a>　<a href="files/team_intro.pdf" download>下载 PDF ↓</a></p><iframe loading="lazy" title="HERO 战队介绍" src="files/team_intro.pdf"></iframe></details>
+<div class="actions"><a class="button " href="https://space.bilibili.com/208915710">战队 B 站 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="button " href="https://www.robomaster.com">赛事官网 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div></section></div></section></main>
+<footer><span>© 2026 张皓然 · Haoran Zhang</span><a href="https://github.com/DeviatedZHR">GitHub ↗</a><a href="profile.md">公开档案</a><a href="feed.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

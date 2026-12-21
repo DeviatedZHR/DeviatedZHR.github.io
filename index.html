@@ -1,178 +1,84 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>DeviatedZHR</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>张皓然 · 机器人运动控制 · Haoran Zhang</title>
+<meta name="description" content="张皓然 · 机器人运动控制 · 张皓然的机器人运动控制、嵌入式开发与仿真实验笔记">
+<link rel="canonical" href="https://deviatedzhr.github.io/">
+<link rel="alternate" type="application/rss+xml" title="DeviatedZHR" href="feed.xml">
+<link rel="icon" href="img/avatar.png">
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(localStorage.getItem('dzhr-theme')==='light') document.documentElement.dataset.theme='light'}catch{}</script>
+<script defer src="assets/site.js"></script>
 </head>
-
-<body data-theme="dark">
-  <div class="page-shell">
-    <header class="nav">
-      <div class="nav-inner">
-        <a href="index.html" class="nav-brand">
-          <span class="nav-brand-mark"><span></span></span>
-          <span>DeviatedZHR</span>
-        </a>
-        <div class="nav-links">
-          <a href="index.html" class="nav-link nav-link-active"><span>Home · 首页</span></a>
-          <a href="about.html" class="nav-link"><span>About · 关于</span></a>
-          <a href="notes.html" class="nav-link"><span>Notes · 笔记</span></a>
-          <a href="projects.html" class="nav-link"><span>Projects · 项目</span></a>
-          <a href="cv.html" class="nav-link nav-link-pill"><span>CV &amp; Files · 简历</span></a>
-          <a href="blog.html" class="nav-link"><span>Blog · 博客</span></a>
-          <button type="button" class="theme-toggle" id="theme-toggle">
-            <span class="theme-toggle-knob"></span>
-            <span class="theme-toggle-label">Dark</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="page-main">
-      <div class="page-inner page-inner-wide">
-        <section class="panel home-split">
-          <div class="home-left">
-            <div class="home-avatar-wrap">
-              <div class="avatar-circle home-avatar">
-                <img src="img/avatar.png" alt="Avatar of Haoran Zhang" onerror="this.style.display='none';">
-              </div>
-              <h1 class="home-name">Haoran Zhang · DeviatedZHR</h1>
-              <div class="panel-chip home-chip">Robotics · Control · Learning</div>
-              <p class="home-intro muted">
-                I work on robotic systems, focusing on control, motion planning and reinforcement learning on real hardware.<br><br>
-                机器人系统研究，关注控制、运动规划与强化学习。
-              </p>
-            </div>
-          </div>
-          <div class="home-right">
-            <div class="card-list home-cards">
-            <article class="card">
-              <div class="card-content">
-                <div class="card-badge-row">
-                  <span class="chip chip-strong">Notes</span>
-                  <span class="chip">WeChat · Yuque · Markdown</span>
-                </div>
-                <h2 class="card-title">Reading notes &amp; essays · 读书与思考</h2>
-                <p class="card-meta">
-                  A searchable collection of robotics notes and articles, including content
-                  originally written on WeChat and Yuque.<br>
-                  可搜索的机器人学习笔记与文章集合，包含从公众号和语雀整理而来的内容。
-                </p>
-                <div class="btn-row">
-                  <a class="btn btn-primary" href="notes.html">
-                    <span class="btn-icon-dot"></span>
-                    <span>Open notes workspace</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <article class="card">
-              <div class="card-content">
-                <div class="card-badge-row">
-                  <span class="chip chip-strong">Projects</span>
-                  <span class="chip">Quadruped · RL · Control</span>
-                </div>
-                <h2 class="card-title">Selected projects · 项目概览</h2>
-                <p class="card-meta">
-                  A quick overview of representative robotics projects I have worked on.<br>
-                  若干代表性的机器人项目的简要介绍。
-                </p>
-                <div class="btn-row">
-                  <a class="btn btn-outline" href="projects.html">
-                    <span class="btn-icon-arrow">↗</span>
-                    <span>View projects</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <article class="card">
-              <div class="card-content">
-                <div class="card-badge-row">
-                  <span class="chip chip-strong">CV</span>
-                  <span class="chip">PDF viewer</span>
-                </div>
-                <h2 class="card-title">Curriculum Vitae · 简历</h2>
-                <p class="card-meta">
-                  An in-browser view of my CV, with a direct PDF download link.<br>
-                  在浏览器中直接查看的 PDF 简历，并提供下载链接。
-                </p>
-                <div class="btn-row">
-                  <a class="btn btn-outline" href="cv.html">
-                    <span class="btn-icon-arrow">↗</span>
-                    <span>Open CV &amp; files</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <footer class="page-footer">
-      <span>© <span id="year-span"></span> DeviatedZHR. Robotics, control &amp; learning.</span>
-      <span>
-        Built with <a href="https://docsify.js.org" target="_blank" rel="noreferrer">docsify</a>.
-      </span>
-    </footer>
-  </div>
-
-  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
-
-  <script>
-    (function () {
-      const root = document.body;
-      const toggle = document.getElementById("theme-toggle");
-      const label = toggle ? toggle.querySelector(".theme-toggle-label") : null;
-      const scrollTop = document.getElementById("scroll-top");
-
-      function currentTheme() {
-        return root.getAttribute("data-theme") === "light" ? "light" : "dark";
-      }
-
-      function applyTheme(theme) {
-        root.setAttribute("data-theme", theme);
-        if (label) {
-          label.textContent = theme === "light" ? "Light" : "Dark";
-        }
-        window.localStorage.setItem("dzhr-theme", theme);
-      }
-
-      if (toggle) {
-        toggle.addEventListener("click", function () {
-          const next = currentTheme() === "light" ? "dark" : "light";
-          applyTheme(next);
-        });
-        // sync label with initial theme
-        applyTheme(currentTheme());
-      }
-
-      if (scrollTop) {
-        window.addEventListener("scroll", function () {
-          if (window.scrollY > 220) {
-            scrollTop.classList.add("scroll-top-visible");
-          } else {
-            scrollTop.classList.remove("scroll-top-visible");
-          }
-        });
-        scrollTop.addEventListener("click", function () {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      }
-
-      // dynamic year
-      const yearSpan = document.getElementById("year-span");
-      if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-      }
-    })();
-  </script>
-
-</body>
-</html>
+<body id="top" class="index">
+<header><nav aria-label="主导航">
+<a class="brand" href="index.html"><img src="img/avatar.png" width="36" height="36" alt="">DeviatedZHR</a>
+<div class="links"><a href="index.html" aria-current="page">首页</a><a href="projects.html">项目</a><a href="notes.html">笔记</a><a href="blog.html">博客</a><a href="about.html">关于</a><a href="cv.html">简历</a></div>
+<button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button>
+</nav></header>
+<main>
+<section class="hero"><div><small class="kicker">ROBOTICS &nbsp; / &nbsp; MOTION CONTROL</small>
+<h1>张皓然 <span>Haoran Zhang</span></h1>
+<p class="school">哈尔滨工业大学（威海） · 机器人工程本科</p>
+<p>我主要做嵌入式运动控制，喜欢把纸上的运动方程写进控制板，再到实机上验证。目前正在做重装机器人主从遥操作的毕业设计。</p>
+<div class="actions"><a class="button primary" href="projects/quadruped_vmc_position.html">查看轮腿项目 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="button " href="cv.html">个人简历 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div>
+</div><figure><div id="model"><svg viewBox="-55 -119 710 552" role="img" aria-label="四个膝关节向机身中心弯曲，四轮沿车身纵向滚动" stroke-linejoin="round" stroke-linecap="round"><path d="M104,187 L-107,326" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M139,164 L741,251" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M141,192 L-70,332" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M121,175 L723,262" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M179,198 L-32,337" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M104,187 L705,274" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M217,203 L5,342" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M86,198 L688,286" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M254,209 L43,348" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M69,210 L670,297" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M292,214 L81,353" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M51,222 L653,309" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M329,220 L118,359" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M33,233 L635,320" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M367,225 L156,364" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M16,245 L617,332" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M405,230 L193,370" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M-2,256 L600,344" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M442,236 L231,375" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M-19,268 L582,355" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M480,241 L269,380" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M-37,280 L565,367" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M517,247 L306,386" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M-55,291 L547,378" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M555,252 L344,391" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M-72,303 L529,390" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M593,258 L381,397" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M-90,314 L512,402" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M630,263 L419,402" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M-107,326 L494,413" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M668,268 L457,408" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M-125,338 L477,425" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M705,274 L494,413" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><path d="M-143,349 L459,436" stroke="#264766" stroke-width="0.6" stroke-dasharray=""/><g class="linkage" data-hip="-185,-119,268" data-knee="-67.21853000372712,-119,131.88414741288554" data-axle="-222,-119,40"><path d="M177,-14 L288,131" stroke="#81bedf" stroke-width="19" stroke-dasharray=""/><path d="M177,-14 L288,131" stroke="#10283f" stroke-width="16" stroke-dasharray=""/><path d="M177,-14 L288,131" stroke="#396380" stroke-width="9" stroke-dasharray=""/><path d="M177,-14 L288,131" stroke="#b8eeff" stroke-width="1.2" stroke-dasharray="15 5"/><path d="M288,131 L143,197" stroke="#81bedf" stroke-width="19" stroke-dasharray=""/><path d="M288,131 L143,197" stroke="#10283f" stroke-width="16" stroke-dasharray=""/><path d="M288,131 L143,197" stroke="#396380" stroke-width="9" stroke-dasharray=""/><path d="M288,131 L143,197" stroke="#b8eeff" stroke-width="1.2" stroke-dasharray="15 5"/><g class="wheel" transform="translate(143 197)"><g transform="translate(7.04 -4.64) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(2.64 -1.7399999999999998) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(-2.2 1.45) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(-7.04 4.64) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        <circle r="35" stroke="#467899" stroke-width="6" stroke-dasharray="3 4" fill="none"/>
+        <circle r="27" fill="#234767" stroke="#addfff" stroke-width="2"/>
+        <circle r="21" fill="#11263c" stroke="#6de2df" stroke-width="3"/>
+        <path transform="rotate(0)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(60)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(120)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(180)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(240)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(300)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/>
+        <circle r="7" fill="#93e6ef" stroke="#487c97" stroke-width="2"/></g></g><circle cx="177" cy="-14" r="15" stroke="#aedbfa" stroke-width="2" fill="#193854"/><circle cx="177" cy="-14" r="10" stroke="#61c8f5" stroke-width="2" fill="#0b1c30"/><circle cx="177" cy="-14" r="4" stroke="#83e5ed" stroke-width="2" fill="#4595c9"/><circle cx="288" cy="131" r="15" stroke="#aedbfa" stroke-width="2" fill="#193854"/><circle cx="288" cy="131" r="10" stroke="#61c8f5" stroke-width="2" fill="#0b1c30"/><circle cx="288" cy="131" r="4" stroke="#83e5ed" stroke-width="2" fill="#4595c9"/></g><g class="linkage" data-hip="185,-119,268" data-knee="67.21853000372712,-119,131.88414741288554" data-axle="222,-119,40"><path d="M525,36 L415,149" stroke="#81bedf" stroke-width="19" stroke-dasharray=""/><path d="M525,36 L415,149" stroke="#10283f" stroke-width="16" stroke-dasharray=""/><path d="M525,36 L415,149" stroke="#396380" stroke-width="9" stroke-dasharray=""/><path d="M525,36 L415,149" stroke="#b8eeff" stroke-width="1.2" stroke-dasharray="15 5"/><path d="M415,149 L560,258" stroke="#81bedf" stroke-width="19" stroke-dasharray=""/><path d="M415,149 L560,258" stroke="#10283f" stroke-width="16" stroke-dasharray=""/><path d="M415,149 L560,258" stroke="#396380" stroke-width="9" stroke-dasharray=""/><path d="M415,149 L560,258" stroke="#b8eeff" stroke-width="1.2" stroke-dasharray="15 5"/><g class="wheel" transform="translate(560 258)"><g transform="translate(7.04 -4.64) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(2.64 -1.7399999999999998) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(-2.2 1.45) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(-7.04 4.64) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        <circle r="35" stroke="#467899" stroke-width="6" stroke-dasharray="3 4" fill="none"/>
+        <circle r="27" fill="#234767" stroke="#addfff" stroke-width="2"/>
+        <circle r="21" fill="#11263c" stroke="#6de2df" stroke-width="3"/>
+        <path transform="rotate(0)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(60)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(120)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(180)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(240)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(300)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/>
+        <circle r="7" fill="#93e6ef" stroke="#487c97" stroke-width="2"/></g></g><circle cx="525" cy="36" r="15" stroke="#aedbfa" stroke-width="2" fill="#193854"/><circle cx="525" cy="36" r="10" stroke="#61c8f5" stroke-width="2" fill="#0b1c30"/><circle cx="525" cy="36" r="4" stroke="#83e5ed" stroke-width="2" fill="#4595c9"/><circle cx="415" cy="149" r="15" stroke="#aedbfa" stroke-width="2" fill="#193854"/><circle cx="415" cy="149" r="10" stroke="#61c8f5" stroke-width="2" fill="#0b1c30"/><circle cx="415" cy="149" r="4" stroke="#83e5ed" stroke-width="2" fill="#4595c9"/></g><polygon points="62,27 449,83 449,124 62,68" fill="#173752" stroke="#75b6da" stroke-width="1.15"/><polygon points="449,83 536,26 536,67 449,124" fill="#152a44" stroke="#75b6da" stroke-width="1.15"/><polygon points="149,-30 536,26 449,83 62,27" fill="#305977" stroke="#75b6da" stroke-width="1.15"/><polygon points="127,14 411,56 411,67 127,26" fill="#102036" stroke="#75b6da" stroke-width="1.15"/><polygon points="411,56 471,16 471,27 411,67" fill="#132942" stroke="#75b6da" stroke-width="1.15"/><polygon points="187,-26 471,16 411,56 127,14" fill="#183651" stroke="#75b6da" stroke-width="1.15"/><path d="M204,-15 L170,7" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M220,-13 L186,9" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M236,-11 L202,11" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M252,-8 L218,14" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M268,-6 L234,16" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M284,-4 L250,18" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M300,-1 L266,21" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M316,1 L282,23" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M332,3 L298,25" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M348,6 L314,28" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M363,8 L330,30" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M379,10 L346,32" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M395,12 L362,34" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M411,15 L378,37" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><path d="M427,17 L394,39" stroke="#4385ab" stroke-width="5" stroke-dasharray=""/><circle cx="164" cy="-23" r="3" stroke="#9bdaee" stroke-width="2" fill="#07172b"/><circle cx="506" cy="27" r="3" stroke="#9bdaee" stroke-width="2" fill="#07172b"/><circle cx="92" cy="24" r="3" stroke="#9bdaee" stroke-width="2" fill="#07172b"/><circle cx="434" cy="74" r="3" stroke="#9bdaee" stroke-width="2" fill="#07172b"/><path d="M187,65 L244,73" stroke="#70edef" stroke-width="4" stroke-dasharray=""/><path d="M255,74 L268,76" stroke="#70edef" stroke-width="4" stroke-dasharray=""/><g class="linkage" data-hip="-185,119,268" data-knee="-67.21853000372712,119,131.88414741288554" data-axle="-222,119,40"><path d="M73,55 L183,200" stroke="#81bedf" stroke-width="19" stroke-dasharray=""/><path d="M73,55 L183,200" stroke="#10283f" stroke-width="16" stroke-dasharray=""/><path d="M73,55 L183,200" stroke="#396380" stroke-width="9" stroke-dasharray=""/><path d="M73,55 L183,200" stroke="#b8eeff" stroke-width="1.2" stroke-dasharray="15 5"/><path d="M183,200 L38,266" stroke="#81bedf" stroke-width="19" stroke-dasharray=""/><path d="M183,200 L38,266" stroke="#10283f" stroke-width="16" stroke-dasharray=""/><path d="M183,200 L38,266" stroke="#396380" stroke-width="9" stroke-dasharray=""/><path d="M183,200 L38,266" stroke="#b8eeff" stroke-width="1.2" stroke-dasharray="15 5"/><g class="wheel" transform="translate(38 266)"><g transform="translate(7.04 -4.64) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(2.64 -1.7399999999999998) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(-2.2 1.45) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(-7.04 4.64) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        <circle r="35" stroke="#467899" stroke-width="6" stroke-dasharray="3 4" fill="none"/>
+        <circle r="27" fill="#234767" stroke="#addfff" stroke-width="2"/>
+        <circle r="21" fill="#11263c" stroke="#6de2df" stroke-width="3"/>
+        <path transform="rotate(0)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(60)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(120)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(180)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(240)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(300)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/>
+        <circle r="7" fill="#93e6ef" stroke="#487c97" stroke-width="2"/></g></g><circle cx="73" cy="55" r="15" stroke="#aedbfa" stroke-width="2" fill="#193854"/><circle cx="73" cy="55" r="10" stroke="#61c8f5" stroke-width="2" fill="#0b1c30"/><circle cx="73" cy="55" r="4" stroke="#83e5ed" stroke-width="2" fill="#4595c9"/><circle cx="183" cy="200" r="15" stroke="#aedbfa" stroke-width="2" fill="#193854"/><circle cx="183" cy="200" r="10" stroke="#61c8f5" stroke-width="2" fill="#0b1c30"/><circle cx="183" cy="200" r="4" stroke="#83e5ed" stroke-width="2" fill="#4595c9"/></g><g class="linkage" data-hip="185,119,268" data-knee="67.21853000372712,119,131.88414741288554" data-axle="222,119,40"><path d="M421,105 L310,218" stroke="#81bedf" stroke-width="19" stroke-dasharray=""/><path d="M421,105 L310,218" stroke="#10283f" stroke-width="16" stroke-dasharray=""/><path d="M421,105 L310,218" stroke="#396380" stroke-width="9" stroke-dasharray=""/><path d="M421,105 L310,218" stroke="#b8eeff" stroke-width="1.2" stroke-dasharray="15 5"/><path d="M310,218 L455,327" stroke="#81bedf" stroke-width="19" stroke-dasharray=""/><path d="M310,218 L455,327" stroke="#10283f" stroke-width="16" stroke-dasharray=""/><path d="M310,218 L455,327" stroke="#396380" stroke-width="9" stroke-dasharray=""/><path d="M310,218 L455,327" stroke="#b8eeff" stroke-width="1.2" stroke-dasharray="15 5"/><g class="wheel" transform="translate(455 327)"><g transform="translate(7.04 -4.64) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(2.64 -1.7399999999999998) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(-2.2 1.45) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        </g><g transform="translate(-7.04 4.64) matrix(.94 .136 0 .95 0 0)">
+        <circle r="40" fill="#0b1c30" stroke="#7eaccd" stroke-width="1.7"/>
+        <circle r="35" stroke="#467899" stroke-width="6" stroke-dasharray="3 4" fill="none"/>
+        <circle r="27" fill="#234767" stroke="#addfff" stroke-width="2"/>
+        <circle r="21" fill="#11263c" stroke="#6de2df" stroke-width="3"/>
+        <path transform="rotate(0)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(60)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(120)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(180)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(240)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/><path transform="rotate(300)" d="M0 9V17" stroke="#6293bb" stroke-width="4"/>
+        <circle r="7" fill="#93e6ef" stroke="#487c97" stroke-width="2"/></g></g><circle cx="421" cy="105" r="15" stroke="#aedbfa" stroke-width="2" fill="#193854"/><circle cx="421" cy="105" r="10" stroke="#61c8f5" stroke-width="2" fill="#0b1c30"/><circle cx="421" cy="105" r="4" stroke="#83e5ed" stroke-width="2" fill="#4595c9"/><circle cx="310" cy="218" r="15" stroke="#aedbfa" stroke-width="2" fill="#193854"/><circle cx="310" cy="218" r="10" stroke="#61c8f5" stroke-width="2" fill="#0b1c30"/><circle cx="310" cy="218" r="4" stroke="#83e5ed" stroke-width="2" fill="#4595c9"/></g></svg></div><figcaption><span>轮腿机构示意</span><label for="height">髋轴高度</label><input type="range" id="height" min="220" max="330" value="268" step="1"><output for="height" id="mm">268 mm</output></figcaption></figure></section>
+<div class="heading"><h2>代表项目</h2><a href="projects.html">全部项目 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div><div class="grid portfolio"><a class="card wheel" href="projects/quadruped_vmc_position.html"><small>01 &nbsp; / &nbsp; 实机项目 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></small><h3>四轮足机器人运动控制</h3><p>在同一套轮腿底盘上，按运动模式切换关节位置控制和虚拟模型控制。</p><div class="tags"><span>STM32H7</span><span>RT-Thread</span><span>VMC</span></div></a><a class="card arm" href="projects/teleoperation.html"><small>02 &nbsp; / &nbsp; 毕业设计 · 在研 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></small><h3>重装机器人主从遥操作</h3><p>用主手关节角驱动从端机械臂，研究取放和装配任务中的标定、跟随与安全限位。</p><div class="tags"><span>主从映射</span><span>关节标定</span><span>STM32H7</span></div></a><a class="card go2" href="projects/go2_cpg_rl.html"><small>03 &nbsp; / &nbsp; 仿真复现 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></small><h3>Go2 四足步态控制</h3><p>用 PPO 调节四条腿的节律与步幅，在 MuJoCo 中观察对角小跑的前进与侧偏。</p><div class="tags"><span>CPG-RL</span><span>MuJoCo</span><span>PPO</span></div></a><a class="card pendulum" href="projects/rl_pendulum_cylinder.html"><small>04 &nbsp; / &nbsp; 仿真实验 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></small><h3>旋转倒立摆平衡控制</h3><p>在 MuJoCo 里训练旋臂平衡策略，观察摆角、旋臂漂移和动作变化之间的关系。</p><div class="tags"><span>MuJoCo</span><span>PPO</span><span>Python</span></div></a></div>
+<div class="columns"><section><div class="heading"><h2>最近更新</h2><a href="blog.html">阅读博客 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div>
+<a class="row" href="blog.html#switch"><div><small>2026-12-22</small><h3>从足端力到电机指令</h3><p>为什么看完雅可比矩阵，还要回到电机驱动层？</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+<a class="row" href="projects/go2_cpg_rl.html"><div><small>2026-12-22</small><h3>Go2 四足步态控制</h3><p>查看 6 秒策略回放与机身位移曲线。</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></section>
+<section><div class="heading"><h2>技术笔记</h2><a href="notes.html">进入知识库 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div>
+<a class="row" href="notes.html#note=vmc"><div><h3>虚拟模型控制与雅可比映射</h3><p>从虚拟弹簧、阻尼到关节力矩。</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+<a class="row" href="notes.html#note=ppo"><div><h3>旋转倒立摆强化学习详解</h3><p>观测、奖励设计与策略推理。</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></section></div></main>
+<footer><span>© 2026 张皓然 · Haoran Zhang</span><a href="https://github.com/DeviatedZHR">GitHub ↗</a><a href="profile.md">公开档案</a><a href="feed.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer>
+<script src="assets/leg.js"></script></body></html>

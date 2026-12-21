@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重装机器人主从遥操作 · Haoran Zhang</title>
+<meta name="description" content="重装机器人主从遥操作 · 张皓然的机器人运动控制、嵌入式开发与仿真实验笔记">
+<link rel="canonical" href="https://deviatedzhr.github.io/projects/teleoperation.html">
+<link rel="alternate" type="application/rss+xml" title="DeviatedZHR" href="../feed.xml">
+<link rel="icon" href="../img/avatar.png">
+<link rel="stylesheet" href="../css/style.css">
+<script>try{if(localStorage.getItem('dzhr-theme')==='light') document.documentElement.dataset.theme='light'}catch{}</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body id="top" class="projects">
+<header><nav aria-label="主导航">
+<a class="brand" href="../index.html"><img src="../img/avatar.png" width="36" height="36" alt="">DeviatedZHR</a>
+<div class="links"><a href="../index.html">首页</a><a href="../projects.html" aria-current="page">项目</a><a href="../notes.html">笔记</a><a href="../blog.html">博客</a><a href="../about.html">关于</a><a href="../cv.html">简历</a></div>
+<button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button>
+</nav></header>
+<main><a href="../projects.html">← 全部项目</a><div class="intro"><small>毕业设计 · 在研 / Manipulator teleoperation</small><h1>重装机器人主从遥操作</h1><p>我的本科毕业设计围绕主手采集、关节映射和从端执行展开。当前重点是统一各关节的零位、方向与有效行程。</p></div><div class="tags"><span>主从映射</span><span>关节标定</span><span>STM32H7</span></div>
+  <div class="grid steps"><article class="surface"><small>01</small><h3>主手采集</h3><p>采集编码器数据，记录零位偏置与旋转方向，检查关节行程。</p></article><article class="surface"><small>02</small><h3>关节映射</h3><p>根据标定参数将主手角度换算为从端目标，约束速度和关节范围。</p></article><article class="surface"><small>03</small><h3>执行与反馈</h3><p>计划先用 RS232 做桌面联调，核对期望角、反馈角与通信异常时的响应。</p></article></div><p class="notice">目前公开设计方案与验证计划。联合标定、轨迹跟踪和装配任务的实测数据待整理。</p><div class="heading"><h2>一条指令要经过哪些检查？</h2></div><div class="reading"><p>以主手一个关节为例，先减掉主手零位，按关节方向和比例换算，再加上从端零位。把结果限制在从端的有效行程内，同时限制相邻控制周期的目标角变化。</p>
+    <p>遇到通信中断、关节读数异常或急停时，控制器应优先进入保护状态。桌面验证要覆盖指令异常和恢复流程。</p></div><div class="heading"><h2>验证计划</h2></div><article class="event"><h3>静态标定</h3><p>逐个关节检查零位、方向和量程，记录重复回零的偏差。</p></article><article class="event"><h3>动态跟踪</h3><p>对齐主手与从端时间戳，比较期望角与反馈角的差异和时延。</p></article><article class="event"><h3>任务装配</h3><p>从空载取放过渡到接触装配，统计任务完成时间、成功次数与异常触发情况。</p></article><div class="heading"><h2>下一个项目</h2></div><a class="row" href="go2_cpg_rl.html"><div><h3>Go2 四足步态控制</h3><p>用 PPO 调节四条腿的节律与步幅，在 MuJoCo 中观察对角小跑的前进与侧偏。</p></div><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></main>
+<footer><span>© 2026 张皓然 · Haoran Zhang</span><a href="https://github.com/DeviatedZHR">GitHub ↗</a><a href="../profile.md">公开档案</a><a href="../feed.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

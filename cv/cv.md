@@ -1,5 +1,5 @@
-# Curriculum Vitae
+# 张皓然 · Haoran Zhang
 
-<iframe src="cv.pdf" width="100%" height="800px"></iframe>
+我是张皓然，哈尔滨工业大学（威海）机器人工程专业本科生，已获推免资格，拟到哈尔滨工业大学机器人研究所继续深造。
 
-[Download PDF](cv.pdf)
+[公开版简历](cv.pdf) · [个人档案](../profile.md)

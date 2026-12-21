@@ -1,212 +1,30 @@
-﻿<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>CV &amp; Files · DeviatedZHR</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人简历 · Haoran Zhang</title>
+<meta name="description" content="个人简历 · 张皓然的机器人运动控制、嵌入式开发与仿真实验笔记">
+<link rel="canonical" href="https://deviatedzhr.github.io/cv.html">
+<link rel="alternate" type="application/rss+xml" title="DeviatedZHR" href="feed.xml">
+<link rel="icon" href="img/avatar.png">
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(localStorage.getItem('dzhr-theme')==='light') document.documentElement.dataset.theme='light'}catch{}</script>
+<script defer src="assets/site.js"></script>
 </head>
-
-<body data-theme="dark">
-  <div class="page-shell">
-    <header class="nav">
-      <div class="nav-inner">
-        <a href="index.html" class="nav-brand">
-          <span class="nav-brand-mark"><span></span></span>
-          <span>DeviatedZHR</span>
-        </a>
-        <div class="nav-links">
-          <a href="index.html" class="nav-link"><span>Home · 首页</span></a>
-          <a href="about.html" class="nav-link"><span>About · 关于</span></a>
-          <a href="notes.html" class="nav-link"><span>Notes · 笔记</span></a>
-          <a href="projects.html" class="nav-link"><span>Projects · 项目</span></a>
-          <a href="cv.html" class="nav-link nav-link-pill nav-link-active"><span>CV &amp; Files · 简历</span></a>
-          <a href="blog.html" class="nav-link"><span>Blog · 博客</span></a>
-          <button type="button" class="theme-toggle" id="theme-toggle">
-            <span class="theme-toggle-knob"></span>
-            <span class="theme-toggle-label">Dark</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="page-main">
-      <div class="page-inner page-inner-wide">
-        <section class="panel">
-          <div class="panel-header">
-            <div>
-              <div class="panel-chip">CV &amp; Files · 简历与文件</div>
-              <h1 class="panel-title">Curriculum Vitae &amp; resources · 简历与资源</h1>
-              <p class="panel-subtitle">
-                Central place for my CV, selected PDFs and other sharable files.<br>
-                集中展示简历、精选 PDF 及其它可分享文件。
-              </p>
-            </div>
-          </div>
-
-          <p class="page-lead">
-            The following links are static files inside this GitHub repository, so you can update
-            them simply by dropping new versions into the corresponding folders (for example
-            <code>cv/</code> or <code>files/</code>). This gives you a simple, Git-based “upload” workflow that works
-            well with GitHub Pages.<br>
-            下面的链接都是仓库中的静态文件，只要把新的 PDF 放进对应文件夹（如 <code>cv/</code>、<code>files/</code>）并提交即可完成“上传”。
-          </p>
-
-          <h2 class="page-section-title">CV · 简历</h2>
-          <div class="cv-layout">
-            <div class="cv-meta">
-              <p class="page-lead">
-                The PDF on the right is rendered directly in the browser, similar to a Yuque page:
-                you can scroll, zoom, or open it in a new tab for printing.<br>
-                右侧直接以网页形式嵌入 PDF，类似语雀的阅读体验，可以滚动、缩放或在新标签页中打开打印。
-              </p>
-              <div class="file-grid">
-                <article class="file-card">
-                  <div>
-                    <strong>Curriculum Vitae (PDF)</strong>
-                    <div class="file-meta">
-                      Static export of my current CV. For the latest version, always check this link.<br>
-                      当前简历的静态导出，请以此链接为准获取最新版本。
-                    </div>
-                  </div>
-                  <div class="file-actions">
-                    <a class="btn btn-primary" href="cv/cv.pdf" target="_blank" rel="noreferrer">
-                      <span class="btn-icon-dot"></span>
-                      <span>Open in new tab / 在新标签页打开</span>
-                    </a>
-                    <span class="file-tag">cv/cv.pdf</span>
-                  </div>
-                </article>
-              </div>
-              <p class="muted">
-                Tip: whenever you update the CV PDF in the repository (same filename), this viewer
-                will automatically show the latest version.
-              </p>
-            </div>
-            <div class="cv-viewer">
-              <iframe
-                src="cv/cv.pdf"
-                title="CV PDF viewer"
-                loading="lazy"
-                class="cv-iframe"
-              ></iframe>
-              <div class="cv-viewer-fallback muted">
-                If the PDF viewer does not load, you can
-                <a href="cv/cv.pdf" target="_blank" rel="noreferrer">open the CV in a new tab</a>.<br>
-                如果浏览器内嵌预览失败，可以点击链接在新标签页中打开简历。
-              </div>
-            </div>
-          </div>
-
-          <h2 class="page-section-title" style="margin-top: 20px;">Other files · 其他文件</h2>
-          <p class="page-section-subtitle">
-            You can add more files into the repository and expose them here without changing any
-            backend — simply add new entries that point to your static assets.<br>
-            可将更多文件放入仓库并在此展示，只需添加指向静态资源的条目即可。
-          </p>
-
-          <div class="file-grid">
-            <article class="file-card">
-              <div>
-                <strong>Example: project report</strong>
-                <div class="file-meta">
-                  Put your PDF under <code>files/</code> (e.g. <code>files/quadruped-report.pdf</code>),
-                  then update this link target.
-                </div>
-              </div>
-              <div class="file-actions">
-                <a class="btn btn-outline" href="#" onclick="return false;">
-                  <span class="btn-icon-arrow">↗</span>
-                  <span>Attach your report here</span>
-                </a>
-                <span class="file-tag">files/quadruped-report.pdf</span>
-              </div>
-            </article>
-          </div>
-
-          <div class="page-section-title" style="margin-top: 22px;">Upload helper · 上传助手</div>
-          <p class="page-section-subtitle">
-            Prefer a simple UI? You can also open a small helper page that uses the free GitHub REST
-            API to push files into this repository (requires a personal access token with
-            <code>contents: write</code> permission).<br>
-            可使用上传助手页面，通过 GitHub REST API 将文件推送到本仓库（需具备 <code>contents: write</code> 权限的访问令牌）。
-          </p>
-          <div class="btn-row">
-            <a class="btn btn-outline" href="upload.html">
-              <span class="btn-icon-arrow">↗</span>
-              <span>Open GitHub API upload tool</span>
-            </a>
-          </div>
-
-          <p class="muted" style="margin-top: 16px;">
-            Note: GitHub Pages is a static host, so uploads are managed via Git (commit + push) or
-            via the GitHub web interface. This page is designed to make those files easy to find
-            and nicely presented once they are in the repo.
-          </p>
-        </section>
-      </div>
-    </main>
-
-    <footer class="page-footer">
-      <span>© <span id="year-span"></span> DeviatedZHR.</span>
-      <span class="muted">CV &amp; files · 简历与文件 · 静态上传区</span>
-    </footer>
-  </div>
-
-  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
-
-  <script>
-    (function () {
-      const root = document.body;
-      const storedTheme = window.localStorage.getItem("dzhr-theme");
-      if (storedTheme === "light" || storedTheme === "dark") {
-        root.setAttribute("data-theme", storedTheme);
-      }
-
-      const toggle = document.getElementById("theme-toggle");
-      const label = toggle ? toggle.querySelector(".theme-toggle-label") : null;
-
-      function currentTheme() {
-        return root.getAttribute("data-theme") === "light" ? "light" : "dark";
-      }
-
-      function applyTheme(theme) {
-        root.setAttribute("data-theme", theme);
-        if (label) {
-          label.textContent = theme === "light" ? "Light" : "Dark";
-        }
-        window.localStorage.setItem("dzhr-theme", theme);
-      }
-
-      if (toggle) {
-        toggle.addEventListener("click", function () {
-          const next = currentTheme() === "light" ? "dark" : "light";
-          applyTheme(next);
-        });
-        applyTheme(currentTheme());
-      }
-
-      const scrollTop = document.getElementById("scroll-top");
-      if (scrollTop) {
-        window.addEventListener("scroll", function () {
-          if (window.scrollY > 160) {
-            scrollTop.classList.add("scroll-top-visible");
-          } else {
-            scrollTop.classList.remove("scroll-top-visible");
-          }
-        });
-        scrollTop.addEventListener("click", function () {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      }
-
-      const yearSpan = document.getElementById("year-span");
-      if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-      }
-    })();
-  </script>
-
-</body>
-</html>
+<body id="top" class="cv">
+<header><nav aria-label="主导航">
+<a class="brand" href="index.html"><img src="img/avatar.png" width="36" height="36" alt="">DeviatedZHR</a>
+<div class="links"><a href="index.html">首页</a><a href="projects.html">项目</a><a href="notes.html">笔记</a><a href="blog.html">博客</a><a href="about.html">关于</a><a href="cv.html" aria-current="page">简历</a></div>
+<button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button>
+</nav></header>
+<main><div class="cvhead"><div class="intro"><small>Curriculum vitae</small><h1>张皓然 <span>Haoran Zhang</span></h1><p>机器人工程　/　嵌入式系统　/　运动控制</p></div><div class="actions"><a class="button primary" href="cv/cv.pdf" download>下载简历 PDF ↓</a><a class="button" href="cv/cv.pdf" target="_blank" rel="noopener">打开 PDF ↗</a></div></div>
+<p class="contact"><a href="https://deviatedzhr.github.io/">deviatedzhr.github.io</a>　·　<a href="https://github.com/DeviatedZHR">github.com/DeviatedZHR</a></p>
+<div class="heading"><h2>教育背景与荣誉</h2></div><h3>哈尔滨工业大学（威海） · 机器人工程本科</h3><p>2023.09 — 2027.06（预计）　｜　海洋工程学院　｜　2025 年国家奖学金</p><p>已获推免资格，拟到哈尔滨工业大学机器人研究所继续深造。</p>
+<div class="heading"><h2>项目经历</h2></div><article><h3><a href="projects/quadruped_vmc_position.html">四轮足机器人运动控制</a>　<small>实机项目</small></h3><p>负责轮腿底盘控制开发，在 STM32H7 与 RT-Thread 上实现足端运动解算、姿态反馈与关节控制。</p><p>设计位置与力矩控制的切换逻辑，结合雅可比矩阵完成足端力到关节力矩的映射。</p></article><article><h3><a href="projects/teleoperation.html">重装机器人主从遥操作</a>　<small>毕业设计 · 在研</small></h3><p>围绕主手采集、关节映射与从端执行，设计关节零位、方向及有效行程的联合标定方法。</p><p>拟通过静态标定、轨迹跟踪和装配实验，评估关节误差、跟随时延与任务完成情况。</p></article><article><h3><a href="projects/rl_pendulum_cylinder.html">旋转倒立摆平衡控制</a>　<small>仿真实验</small></h3><p>在 MuJoCo 中搭建旋转倒立摆环境，实现 PPO 训练、推理及传统控制基线。</p><p>围绕摆杆角度、旋臂漂移和动作变化设计奖励项，使用小扰动初始状态观察平衡表现。</p></article><article><h3><a href="projects/go2_cpg_rl.html">Go2 四足步态控制</a>　<small>仿真复现</small></h3><p>复现 Go2 四足步态控制，使用 PPO 调节 Hopf 振子，再通过逆运动学和 PD 控制关节。</p><p>对照前向行走与多方向速度跟踪的动作空间、腿间相位耦合和逆解方法。</p></article>
+<div class="heading"><h2>竞赛与实践</h2></div><h3>RoboMaster · HERO 战队</h3><p>担任 2025 赛季英雄机器人组组长，负责底盘控制开发、调参与赛场联调。战队获 2025 年全国二等奖、2026 年北部赛区季军。</p>
+<h3>南京大学具身智能冬令营　<small>2026.02</small></h3><p>参与 LaViRA 视觉语言导航框架复现，负责多模态模型调用和导航流程分析，所在小组获优秀小组。</p>
+<div class="heading"><h2>技术能力</h2></div><p><b>嵌入式开发</b>　C/C++、STM32H7、RT-Thread、CAN 与 UART 通信、电机控制</p><p><b>机器人运动控制</b>　正逆运动学、雅可比矩阵、VMC 与关节位置控制</p><p><b>机械臂遥操作</b>　主从关节映射、联合标定与限位设计（在研）</p><p><b>仿真与机器人学习</b>　Python、MuJoCo、PPO、CPG 步态与倒立摆平衡控制</p>
+<details><summary>预览公开版 PDF</summary><p><a href="cv/cv.pdf" target="_blank" rel="noopener">单独打开 PDF ↗</a>　<a href="cv/cv.pdf" download>下载 PDF ↓</a></p><iframe loading="lazy" title="张皓然公开版简历" src="cv/cv.pdf"></iframe></details></main>
+<footer><span>© 2026 张皓然 · Haoran Zhang</span><a href="https://github.com/DeviatedZHR">GitHub ↗</a><a href="profile.md">公开档案</a><a href="feed.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

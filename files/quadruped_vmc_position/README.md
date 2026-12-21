@@ -1,6 +1,6 @@
 # Hero H7 四足轮腿机器人控制代码详解
 
-> 基于 RT-Thread 操作系统和 STM32H7VIT6 单片机，使用 VMC（虚拟模型控制）与位置混合控制实现四足轮腿机器人的运动控制。
+> 基于 RT-Thread 操作系统和 STM32H7 单片机，使用 VMC（虚拟模型控制）与位置混合控制实现四足轮腿机器人的运动控制。
 
 ---
 
@@ -104,4 +104,4 @@
 
 ### 项目文档
 
-- 轮腿 VMC 控制器设计: [语雀文档](https://hitwhlc.yuque.com/hero-rm/mox72g/gtg1viwzez5o3oka)
+- [轮腿 VMC 控制设计](../../notes/wheel-vmc-design.md)

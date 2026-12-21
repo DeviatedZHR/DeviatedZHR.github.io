@@ -332,4 +332,4 @@ SPI_CANSTransPIDOut_MIT(SPI_CAN2, Torque_VMC);
 ## 十、延伸阅读
 
 - 论文：*基于虚拟模型的四足机器人对角小跑步态控制方法*，机器人，2016
-- 项目语雀： [轮腿VMC控制器设计](https://hitwhlc.yuque.com/hero-rm/mox72g/gtg1viwzez5o3oka)
+- [轮腿 VMC 控制设计](../../notes/wheel-vmc-design.md)
