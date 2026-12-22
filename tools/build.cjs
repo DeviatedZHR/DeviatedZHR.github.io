@@ -63,7 +63,7 @@ page('index.html','张皓然 · 机器人运动控制','index',`
 ${section('代表项目','projects.html','全部项目') }${projectsGrid}
 <div class="columns"><section>${section('最近更新','blog.html','阅读博客')}
 ${row('blog.html#switch','从足端力到电机指令','为什么看完雅可比矩阵，还要回到电机驱动层？',date)}
-${row(go2.url,go2.title,'查看 6 秒策略回放与机身位移曲线。',date)}</section>
+${row(go2.url,go2.title,'切换三组步态，比较侧偏和前进距离。',date)}</section>
 <section>${section('技术笔记','notes.html','进入知识库')}
 ${row('notes.html#note=vmc',docs[2].title,'从虚拟弹簧、阻尼到关节力矩。')}
 ${row('notes.html#note=ppo',docs[6].title,'观测、奖励设计与策略推理。')}</section></div>`,legScript)
@@ -177,19 +177,21 @@ const resources={
     'mod_motion_FootPack_Present.c':'预备模式'
   },
   pendulum: {
+    'compare_balance.py':'对照实验与再训练',
+    'balance_ppo.zip':'新 PPO 权重',
     'pid_balance.py':'传统控制基线',
     'rl_balance.py':'PPO 训练环境',
     'rl_demo.py':'策略推理',
     'rotary_pendulum.xml':'物理模型',
-    'rotary_rl_model.zip':'训练权重'
+    'rotary_rl_model.zip':'原 PPO 权重'
   }
 }
 for(const [i,p] of projects.entries()){
   let content=`<a href="../projects.html">← 全部项目</a>${head(p.stage+' / '+p.en,p.title,p.role)}${tags(p.tags)}
   <div class="grid steps">${p.steps.map(([k,v],j)=>`<article class="surface"><small>0${j+1}</small><h3>${k}</h3><p>${v}</p></article>`).join('')}</div><p class="notice">${p.limit}</p>`
+  if(p===go2||p===pend) content=content.replace('<div class="grid steps">',require('./experiments.cjs')(p.id)+section('控制方法')+'<div class="grid steps">')
   if(p===go2){
-    content=content.replace('<div class="grid steps">',go2Panel()+'<div class="grid steps">')
-    content+=row('../notes.html#note=go2-cpg','从 Hopf 振子到关节力矩','阅读控制方程、参数范围和两套实现的对照分析。')
+    content+=row('../notes.html#note=go2-cpg','从 Hopf 振子到关节力矩','查看反馈公式和测试条件。')+row('../files/go2/compare_go2.py','下载对照脚本','需配合原 Go2 工程、模型、策略权重与归一化文件运行。')
   }else if(p===arm){
     content+=section('一条指令要经过哪些检查？')+
     `<div class="reading"><p>以主手一个关节为例，先减掉主手零位，按关节方向和比例换算，再加上从端零位。把结果限制在从端的有效行程内，同时限制相邻控制周期的目标角变化。</p>
@@ -201,9 +203,9 @@ for(const [i,p] of projects.entries()){
     const files=Object.keys(resources[p.id])
     content+=section('技术文档')+`<div class="doclinks">${docs.filter(d=>d.project===i&&!d.id.startsWith('rm-')).map(d=>button('../notes.html#note='+d.id,d.title)).join('')}</div>`
     if(p===wheel) content+=row('../blog.html#switch','从足端力到电机指令','沿着 C 代码读懂位置与力矩模式的切换。')
-    else content+=section('运行仿真')+`<p>解压实验包，进入解压目录。演示需要图形界面，使用随附的模型权重，权重保存时的 Stable-Baselines3 版本为 2.7.1。</p><pre><code>python -m pip install mujoco numpy gymnasium stable-baselines3==2.7.1
-python rl_demo.py</code></pre>
-    <p>运行 <code>python pid_balance.py</code> 查看传统控制。训练脚本会向工作目录写入同名权重，重新训练前请另存原模型。</p>`+button('../files/rl_pendulum_cylinder/experiment.zip','下载实验包','primary')
+    else content+=section('运行仿真')+`<p>解压实验包，进入解压目录后可直接复测。测试使用 CPU，无需打开图形窗口。</p><pre><code>python -m pip install mujoco==3.5.0 numpy gymnasium stable-baselines3==2.7.1
+python compare_balance.py</code></pre>
+    <p>运行 <code>python compare_balance.py --train --out new-run</code> 可重新训练。原版演示保留在 <code>rl_demo.py</code> 中。</p>`+button('../files/rl_pendulum_cylinder/experiment.zip','下载实验包','primary')
     content+=section(i===0?'控制代码摘录':'实验文件')+files.map(f=>`<a class="file" href="../${dir+f}" download><span>${resources[p.id][f]}</span><code>${f}</code> ↓</a>`).join('')
     if(i===0) content+=' <a href="../'+dir+'README.md">代码来源与移植说明 ↗</a>'
   }
@@ -258,21 +260,3 @@ write('feed.xml',`<?xml version="1.0" encoding="UTF-8"?>
 ${[['从足端力到电机指令','blog.html#switch','从控制模式、坐标系和采样时序读懂关节输出。'],...projects.map(p=>[p.title,p.url,p.summary])].map(([t,u,v])=>`<item><title>${t}</title><link>${base+u}</link><guid>${base+u}</guid><description>${v}</description><pubDate>${new Date(date).toUTCString()}</pubDate></item>`).join('\n')}
 </channel></rss>`)
 console.log(pages.length+' pages, '+all.length+' notes, '+matches.length+' replays')
-
-function go2Panel(){
-  const points=fs.readFileSync('files/go2/trajectory.csv','utf8').trim().split('\n').slice(1).map(s=>s.split(',').map(Number))
-  const [sec,forward,lateral]=points.at(-1)
-  const line=idx=>points.map(p=>[40+p[0]*62,171-p[idx]*56].join(',')).join(' ')
-  return `<section class="rollout">
-  <video controls muted loop playsinline preload="metadata" poster="../files/go2/poster.jpg" src="../files/go2/rollout.webm" aria-label="Go2 在 MuJoCo 中行走 6 秒的策略回放"></video>
-  <div><small>MuJoCo / ${sec} s · 25 Hz 采样</small><h2>机身位移</h2>
-  <div class="legend"><span>前向 ${forward.toFixed(2)} m</span><span>横向 ${lateral.toFixed(2)} m</span></div>
-  <svg viewBox="0 0 434 239" role="img" aria-label="6 秒内前向位移约 2.45 米，横向位移约负 0.47 米">
-    ${[-.5,0,1,2,2.5].map(v=>`<path d="M40 ${171-v*56}H412" stroke="var(--line)"/><text x="31" y="${176-v*56}" text-anchor="end">${v}</text>`).join('')}
-    ${[0,2,4,6].map(t=>`<text x="${40+t*62}" y="225" text-anchor="middle">${t} s</text>`).join('')}
-    <g fill="none" stroke-width="3" stroke-linejoin="round"><polyline points="${line(1)}" stroke="var(--aqua)"/><polyline points="${line(2)}" stroke="var(--blue)" stroke-dasharray="6 3"/></g>
-    <path id="cursor" d="M40 20V200" stroke="currentColor" stroke-opacity=".7" stroke-width="1.5"/>
-  </svg>
-  <a href="../files/go2/trajectory.csv" download>下载轨迹 CSV ↓</a></div>
-  </section><p>回放中，Go2 的平均前向速度约为 ${(forward/sec).toFixed(2)} m/s，同时出现横向偏移。当前奖励侧重沿世界坐标系 x 轴前进，未直接约束侧向位移。</p>`
-}

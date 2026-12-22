@@ -1473,8 +1473,8 @@ FootWheel_Solve(vec, output);
 <article class="paper" id="note-ppo" hidden><small>机器人学习 / PPO · MuJoCo</small><h1>旋转倒立摆强化学习详解</h1><div class="actions"><a href="projects/rl_pendulum_cylinder.html">相关项目 ↗</a><a href="files/rl_pendulum_cylinder/RL_强化学习详解.md" download>下载 Markdown ↓</a><span>文档收录于 2026.03</span></div>
 
 
-    <details class="toc"><summary>本文目录</summary><a href="#note=ppo-1">一、强化学习基础概念</a><a href="#note=ppo-2">二、马尔可夫决策过程（MDP）</a><a href="#note=ppo-3">三、项目结构与依赖</a><a href="#note=ppo-4">四、物理模型简介</a><a href="#note=ppo-5">五、环境类详解</a><a href="#note=ppo-6">六、奖励设计详解</a><a href="#note=ppo-7">七、PPO 算法简介</a><a href="#note=ppo-8">八、训练与推理流程</a><a href="#note=ppo-9">九、演示脚本 rl_demo.py</a><a href="#note=ppo-10">十、参数调优建议</a><a href="#note=ppo-11">附录：关键术语表</a><a href="#note=ppo-12">参考资源</a></details><blockquote>
-<p>本文档面向强化学习新手，从基础概念出发，详细讲解本项目中 RL 代码的每一部分。</p>
+    <details class="toc"><summary>本文目录</summary><a href="#note=ppo-1">一、强化学习基础概念</a><a href="#note=ppo-2">二、马尔可夫决策过程（MDP）</a><a href="#note=ppo-3">三、项目结构与依赖</a><a href="#note=ppo-4">四、物理模型简介</a><a href="#note=ppo-5">五、环境类详解</a><a href="#note=ppo-6">六、奖励设计详解</a><a href="#note=ppo-7">七、PPO 算法简介</a><a href="#note=ppo-8">八、训练与推理流程</a><a href="#note=ppo-9">九、演示脚本 rl_demo.py</a><a href="#note=ppo-10">十、参数调优建议</a><a href="#note=ppo-11">附录：关键术语表</a><a href="#note=ppo-12">参考资源</a><a href="#note=ppo-13">修订实验 · 从力矩指令到力矩增量</a></details><blockquote>
+<p>本文先介绍原版 PPO 的训练环境和推理过程，文末补充修订后的模型、增量控制、训练与对照实验。</p>
 </blockquote>
 <hr>
 <h2 id="ppo-1">一、强化学习基础概念</h2>
@@ -1736,7 +1736,7 @@ FootWheel_Solve(vec, output);
 <li><strong>基座</strong>：固定不动</li>
 <li><strong>臂</strong>：绕 z 轴旋转，由电机驱动（<code>arm_joint</code>）</li>
 <li><strong>杆</strong>：挂在臂末端，绕 x 轴旋转（<code>pole_joint</code>）</li>
-<li><strong>重球</strong>：杆末端，质量 0.45 kg，是主要惯性来源</li>
+<li><strong>重球</strong>：杆末端，XML 标注 0.45 kg。原模型启用了 <code>inertiafromgeom=&quot;true&quot;</code>，在 MuJoCo 3.5.0 中实际编译的球体质量约为 0.268 kg</li>
 </ul>
 <h3>4.2 状态变量</h3>
 <table>
@@ -2240,12 +2240,153 @@ obs, _ = env.reset(options={<span class="literal">&quot;demo&quot;</span>: <span
 <li><a href="https://arxiv.org/abs/1707.06347">PPO 论文</a> (Schulman et al., 2017)</li>
 <li><a href="https://mujoco.readthedocs.io/">MuJoCo 文档</a></li>
 </ul>
+<h2 id="ppo-13">修订实验 · 从力矩指令到力矩增量</h2>
+<p>原版策略每 50 ms 给出一次目标动作。动作差先裁剪到 ±0.24，再乘以 0.1，最后乘以最大力矩 12 N·m。因此每个控制周期最多只能改变 0.288 N·m。即使网络输出了很大的目标值，电机指令也要经过多个周期才能达到目标。</p>
+<p>另一个影响来自模型。用 <code>mj_forward</code> 检查直立初始状态时，基座与旋臂的几何接触距离约为 −0.02 m。修订版在运行时关闭固定基座几何体的碰撞响应，保留原始 XML 和编译后的质量、惯量。基座只作为铰接支撑，未模拟实体限位。</p>
+<h3>新策略如何训练</h3>
+<p>在直立平衡点对单个物理步做数值线性化，将 5 个物理步合成一个控制周期。把上一拍力矩并入状态，控制量改为力矩增量。状态依次为旋臂角、摆杆角、旋臂角速度、摆杆角速度和上一拍的力矩。新策略使用直立附近的角度，直接对原始角度做缩放。</p>
+<p><span class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>x</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>k</mi>
+      <mo>+</mo>
+      <mn>1</mn>
+    </mrow>
+  </msub>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">[</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mi>A</mi>
+        </mtd>
+        <mtd>
+          <mi>B</mi>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+        <mtd>
+          <mn>1</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">]</mo>
+  </mrow>
+  <msub>
+    <mi>x</mi>
+    <mi>k</mi>
+  </msub>
+  <mo>+</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">[</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mi>B</mi>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mn>1</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">]</mo>
+  </mrow>
+  <mi mathvariant="normal">&#x394;</mi>
+  <msub>
+    <mi>u</mi>
+    <mi>k</mi>
+  </msub>
+</math></span></p>
+<p>这里 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>A</mi>
+  <mo>,</mo>
+  <mi>B</mi>
+</math></span> 是一个控制周期的四维线性模型。LQR 使用 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>Q</mi>
+  <mo>=</mo>
+  <mi>diag</mi>
+  <mo stretchy="false">(</mo>
+  <mn>1</mn>
+  <mo>,</mo>
+  <mn>70</mn>
+  <mo>,</mo>
+  <mn>0.25</mn>
+  <mo>,</mo>
+  <mn>1</mn>
+  <mo>,</mo>
+  <mn>0.04</mn>
+  <mo stretchy="false">)</mo>
+</math></span>，增量惩罚为 0.25。先在合成状态样本上用 LQR 的输出监督训练策略网络，再以随机种子 23 执行 49,152 步 PPO 更新。评估时关闭探索，只有新网络决定动作。新策略执行时令</p>
+<p><span class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>u</mi>
+    <mi>k</mi>
+  </msub>
+  <mo>=</mo>
+  <mi>clip</mi>
+  <mo stretchy="false">(</mo>
+  <msub>
+    <mi>u</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>k</mi>
+      <mo>&#x2212;</mo>
+      <mn>1</mn>
+    </mrow>
+  </msub>
+  <mo>+</mo>
+  <mn>3</mn>
+  <msub>
+    <mi>a</mi>
+    <mi>k</mi>
+  </msub>
+  <mo>,</mo>
+  <mo>&#x2212;</mo>
+  <mn>12</mn>
+  <mo>,</mo>
+  <mn>12</mn>
+  <mo stretchy="false">)</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <mo>&#x2212;</mo>
+  <mn>1</mn>
+  <mo>&#x2264;</mo>
+  <msub>
+    <mi>a</mi>
+    <mi>k</mi>
+  </msub>
+  <mo>&#x2264;</mo>
+  <mn>1.</mn>
+</math></span></p>
+<h3>如何读对照结果</h3>
+<p>将每次运行限制为 6 秒，初始角速度为零。摆杆偏角绝对值超过 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>&#x3C0;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+  <mo>+</mo>
+  <mn>0.3</mn>
+</math></span> rad 即提前终止。成功要求最后 20 个控制采样点的摆杆角均在 ±1° 内，旋臂角均在 ±5° 内。</p>
+<p>随机测试用种子 20261222 生成 100 组初始状态，旋臂角在 ±0.3 rad 内，摆杆角在 ±0.5 rad 内。原版 PPO 有 1 组满足双角度标准。只修正碰撞，或同时让原策略的目标力矩每拍最多改变 3 N·m，均没有通过。修订环境下，LQR 和新 PPO 都通过了 100 组。保持新 PPO 权重不变、把每拍增量重新限制在 0.288 N·m 后，只有 22 组通过。</p>
+<p>原变化上限下的 LQR 单独使用增量惩罚 25，以降低控制突变。两条 LQR 结果同时受增量限制与权重影响。测试没有把监督初始化与 PPO 微调分开，因此不能用通过率单独衡量 PPO 微调的贡献。</p>
+<h3>抗扰演示与复测</h3>
+<p>从摆杆角 0.35 rad、旋臂角 0 开始，在第 2、4 秒人为加入正负 1.2 rad/s 的摆杆角速度增量。视频中的箭头标明这两次瞬时扰动方向。只看摆杆角，恢复到 ±1° 并保持至下一次扰动或结束分别用时 0.85 s 和 0.95 s。该演示与无扰动的双角度通过率分开统计。</p>
+<p>解压项目页的实验包，运行 <code>python compare_balance.py</code> 即可读取两版策略并生成逐次测试记录。使用 <code>python compare_balance.py --train --out new-run</code> 可单独训练新权重。实验环境为 MuJoCo 3.5.0、Stable-Baselines3 2.7.1、NumPy 2.2.6 和 PyTorch 2.10.0 CPU。</p>
 <div class="heading"><h2>相关笔记</h2></div>
     <a class="button " href="#note=go2-cpg">Go2 四足步态控制与 CPG-RL 复现 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></article>
 <article class="paper" id="note-go2-cpg" hidden><small>机器人学习 / CPG-RL · Go2 · PPO</small><h1>Go2 四足步态控制与 CPG-RL 复现</h1><div class="actions"><a href="projects/go2_cpg_rl.html">相关项目 ↗</a><a href="files/go2/cpg-rl.md" download>下载 Markdown ↓</a><span>文档收录于 2026.12</span></div>
 
 
-    <details class="toc"><summary>本文目录</summary><a href="#note=go2-cpg-1">从 42 维观测到 8 维动作</a><a href="#note=go2-cpg-2">对角小跑的节律</a><a href="#note=go2-cpg-3">逆运动学与关节控制</a><a href="#note=go2-cpg-4">两种实现为什么需要分开看</a><a href="#note=go2-cpg-5">一次回放能说明什么</a></details><p>在 MuJoCo 中，我把控制任务分成两层。上层用 PPO 调节四条腿的步幅和节律，下层由 Hopf 振子产生足端参考轨迹，再通过逆运动学与关节 PD 输出力矩。这样，策略只需要输出 8 个参数就能控制 12 个关节。</p>
+    <details class="toc"><summary>本文目录</summary><a href="#note=go2-cpg-1">从 42 维观测到 8 维动作</a><a href="#note=go2-cpg-2">对角小跑的节律</a><a href="#note=go2-cpg-3">逆运动学与关节控制</a><a href="#note=go2-cpg-4">两种实现为什么需要分开看</a><a href="#note=go2-cpg-5">为什么 Go2 会偏离直线</a><a href="#note=go2-cpg-6">用足端轨迹纠偏</a><a href="#note=go2-cpg-7">同条件对照</a><a href="#note=go2-cpg-8">复测方法</a></details><p>在 MuJoCo 中，我把控制任务分成两层。上层用 PPO 调节四条腿的步幅和节律，下层由 Hopf 振子产生足端参考轨迹，再通过逆运动学与关节 PD 输出力矩。这样，策略只需要输出 8 个参数就能控制 12 个关节。</p>
 <h2 id="go2-cpg-1">从 42 维观测到 8 维动作</h2>
 <p>观测包括机身位置和四元数（7 维）、关节角及角速度（24 维）、机身线速度（3 维）和上一拍的动作（8 维）。策略使用训练时保存的观测归一化统计量，回放时冻结统计量。</p>
 <p>四条腿依次为右前、左前、右后、左后。记裁剪到 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML">
@@ -2594,9 +2735,102 @@ obs, _ = env.reset(options={<span class="literal">&quot;demo&quot;</span>: <span
 </tr>
 </tbody></table>
 <p>两套实现的任务和控制结构同时发生了变化。若要判断某一项设置的作用，下一步应固定速度指令和初始状态，再逐项切换耦合、归一化或逆解方法。</p>
-<h2 id="go2-cpg-5">一次回放能说明什么</h2>
-<p>使用前向行走复现工程的已保存策略，以确定性动作回放 600 次决策，仿真时间共 6 s。世界坐标系下，机身沿 x 轴前进约 2.45 m，同时沿 y 轴偏移约 −0.47 m。前向奖励中没有直接约束横向位移，评估时应同时检查侧向漂移。</p>
-<p>记录按 25 Hz 采样，第一帧对应 0.04 s。此次记录仅描述一个初始条件下的仿真过程，尚不能推断多次运行的稳定性或实机表现。</p>
+<h2 id="go2-cpg-5">为什么 Go2 会偏离直线</h2>
+<p>原始奖励侧重沿世界坐标系的 x 轴前进，对横向位移没有直接约束。固定随机种子 42，使用原来的权重和观测归一化统计量运行 6 秒，Go2 沿 x 轴前进 2.445 m，同时向负 y 方向偏了 0.474 m。</p>
+<h2 id="go2-cpg-6">用足端轨迹纠偏</h2>
+<p>在原策略和逆运动学之间增加一层反馈。令 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>e</mi>
+    <mi>y</mi>
+  </msub>
+  <mo>=</mo>
+  <mi>y</mi>
+  <mo>&#x2212;</mo>
+  <msub>
+    <mi>y</mi>
+    <mn>0</mn>
+  </msub>
+</math></span> 为相对起点的横向位置误差，<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>&#x3C8;</mi>
+</math></span> 为机身偏航角，<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>&#x3C9;</mi>
+    <mi>z</mi>
+  </msub>
+</math></span> 为机身坐标系下绕 z 轴的角速度。以米、弧度和秒为单位，计算一个无量纲的步幅调整量。</p>
+<p><span class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>d</mi>
+  <mo>=</mo>
+  <mo>&#x2212;</mo>
+  <mi>clip</mi>
+  <mo stretchy="false">(</mo>
+  <mn>1.5</mn>
+  <msub>
+    <mi>e</mi>
+    <mi>y</mi>
+  </msub>
+  <mo>+</mo>
+  <mn>0.8</mn>
+  <mi>&#x3C8;</mi>
+  <mo>+</mo>
+  <mn>0.03</mn>
+  <msub>
+    <mi>&#x3C9;</mi>
+    <mi>z</mi>
+  </msub>
+  <mo>,</mo>
+  <mo>&#x2212;</mo>
+  <mn>0.30</mn>
+  <mo>,</mo>
+  <mn>0.30</mn>
+  <mo stretchy="false">)</mo>
+</math></span></p>
+<p>右腿的纵向参考位置乘以 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mn>1</mn>
+  <mo>+</mo>
+  <mi>d</mi>
+</math></span>，左腿乘以 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mn>1</mn>
+  <mo>&#x2212;</mo>
+  <mi>d</mi>
+</math></span>。每 10 ms 更新一次修正量，当前周期内保持不变。髋外展角、足端高度、关节增益和 PPO 权重均保持原值。第三组在同一反馈基础上把纵向步幅尺度从 0.11 m 增至 0.12 m。</p>
+<h2 id="go2-cpg-7">同条件对照</h2>
+<p>视频选用与原回放相同的种子 42，第一帧取初始时刻，视频为 25 fps，CSV 以 100 Hz 记录状态。三种方案的前向距离分别为 2.445、2.397、2.849 m。回放里没有施加侧推。</p>
+<p>另外设置 5 个初始偏航角和 3 种侧推工况。每个组合使用一个固定种子，三种控制方案共用同一初始状态。第 2 秒起对机身沿世界 y 轴施加 0 或 ±16 N 的力，持续 0.15 秒。每次运行 6 秒，按 600 个决策后的横偏计算均方根，再对 15 组取均值。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>前向距离</th>
+<th>横偏均方根</th>
+<th>末端偏航绝对值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原策略</td>
+<td>2.424 m</td>
+<td>28.94 cm</td>
+<td>8.60°</td>
+</tr>
+<tr>
+<td>仅纠偏</td>
+<td>2.393 m</td>
+<td>1.82 cm</td>
+<td>2.12°</td>
+</tr>
+<tr>
+<td>纠偏并增步幅</td>
+<td>2.845 m</td>
+<td>2.12 cm</td>
+<td>6.08°</td>
+</tr>
+</tbody></table>
+<p>在这组固定工况下，原步幅配合反馈的横偏最小。增大步幅后，平均前进距离增加，但结束瞬间的机身朝向偏差也更大。仿真直接使用机身位置和姿态，实机上还需要定位与状态估计。</p>
+<h2 id="go2-cpg-8">复测方法</h2>
+<p>需要原工程中的 <code>models/scene.xml</code>、<code>go2_mujoco_repro</code> 及其 <code>logs</code> 下的策略与归一化统计量。使用 MuJoCo 3.5.0、Stable-Baselines3 2.7.1 和 CPU。将下面的路径替换为本地工程根目录。</p>
+<pre><code class="language-bash">python compare_go2.py /path/to/cpg_rl_go2 --out go2-results
+</code></pre>
+<p>输出包含对照表、三组无侧推回放的完整轨迹及关节位置。请仅加载自己信任的模型和归一化文件。</p>
 <div class="heading"><h2>相关笔记</h2></div>
     <a class="button " href="#note=ppo">旋转倒立摆强化学习详解 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></article>
 <article class="paper" id="note-rm-full-scheme" hidden><small>HERO 技术方案 / HERO · RMUC 2025</small><h1>完整形态技术方案</h1><div class="actions"><a href="projects.html#hero">相关项目 ↗</a><a href="notes/rm-full-scheme.md" download>下载 Markdown ↓</a><span>文档收录于 2026.12</span></div>

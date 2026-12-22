@@ -16,14 +16,14 @@
 
 ### [旋转倒立摆平衡控制](https://deviatedzhr.github.io/projects/rl_pendulum_cylinder.html) · 仿真实验
 
-我搭建了旋转倒立摆仿真环境，设计观测量和奖励函数，并整理 PPO 训练、推理及传统控制脚本。
+摆杆回到竖直时，旋臂可能还在漂移。这个实验同时检查摆杆和旋臂的位置，并比较原 PPO、重新训练的 PPO 和 LQR。
 
-PPO 脚本验证直立附近的平衡。传统控制脚本另含起摆逻辑，两者的初始条件不同，暂不据此比较性能。
+验证范围是直立附近的平衡和回正。测试不包含下垂起摆、传感器噪声或实机验证。
 
 ### [Go2 四足步态控制](https://deviatedzhr.github.io/projects/go2_cpg_rl.html) · 仿真复现
 
-我在 MuJoCo 中复现了 Go2 的 CPG-RL 控制，并与自己实现的多方向速度跟踪方案做了代码级对照。
+原策略能向前跑，却会逐渐偏离直线。保留 PPO 权重，在足端轨迹上加入左右步幅差，比较直线精度和前进距离。
 
-本页记录一次前向行走策略的仿真回放。两套实现的任务、动作空间和逆解方法不同，尚未做同条件性能比较。
+仅在 MuJoCo 平地模型上验证 6 秒直线运动。反馈直接读取仿真状态，尚未测试定位误差、复杂地形或实机。
 
 [成长时间线](https://deviatedzhr.github.io/timeline.md) · [技术文档索引](https://deviatedzhr.github.io/llms.txt)

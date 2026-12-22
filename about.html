@@ -57,15 +57,15 @@
 
 ### [旋转倒立摆平衡控制](https://deviatedzhr.github.io/projects/rl_pendulum_cylinder.html) · 仿真实验
 
-我搭建了旋转倒立摆仿真环境，设计观测量和奖励函数，并整理 PPO 训练、推理及传统控制脚本。
+摆杆回到竖直时，旋臂可能还在漂移。这个实验同时检查摆杆和旋臂的位置，并比较原 PPO、重新训练的 PPO 和 LQR。
 
-PPO 脚本验证直立附近的平衡。传统控制脚本另含起摆逻辑，两者的初始条件不同，暂不据此比较性能。
+验证范围是直立附近的平衡和回正。测试不包含下垂起摆、传感器噪声或实机验证。
 
 ### [Go2 四足步态控制](https://deviatedzhr.github.io/projects/go2_cpg_rl.html) · 仿真复现
 
-我在 MuJoCo 中复现了 Go2 的 CPG-RL 控制，并与自己实现的多方向速度跟踪方案做了代码级对照。
+原策略能向前跑，却会逐渐偏离直线。保留 PPO 权重，在足端轨迹上加入左右步幅差，比较直线精度和前进距离。
 
-本页记录一次前向行走策略的仿真回放。两套实现的任务、动作空间和逆解方法不同，尚未做同条件性能比较。
+仅在 MuJoCo 平地模型上验证 6 秒直线运动。反馈直接读取仿真状态，尚未测试定位误差、复杂地形或实机。
 
 [成长时间线](https://deviatedzhr.github.io/timeline.md) · [技术文档索引](https://deviatedzhr.github.io/llms.txt)</pre><a href="llms.txt">完整文档索引 ↗</a></details>
 <div class="columns"><section><div class="heading"><h2>成长经历</h2></div><article class="event"><small>2026.09 至今</small><h3>主从遥操作与推免</h3><p>开展重装机器人主从遥操作毕业设计，拟于 2027 年进入哈尔滨工业大学机器人研究所。</p></article><article class="event"><small>2026.05</small><h3>RoboMaster 北部赛区</h3><p>哈尔滨工业大学（威海）HERO 战队获北部赛区季军。</p></article><article class="event"><small>2026.02</small><h3>南京大学具身智能冬令营</h3><p>参与 LaViRA 视觉语言导航框架复现，负责多模态模型调用和导航流程分析，所在小组获优秀小组。</p></article><article class="event"><small>2025</small><h3>轮腿底盘与电控</h3><p>参与 HERO 战队机器人研发和比赛，负责轮腿底盘运动控制相关工作。</p></article><article class="event"><small>2024.10</small><h3>加入 HERO 战队</h3><p>参与电控研发，担任英雄机器人组组长，推进轮腿底盘控制开发。</p></article><article class="event"><small>2023.09</small><h3>哈尔滨工业大学（威海）</h3><p>就读海洋工程学院机器人工程专业，学习机构学、机电系统控制和机器人运动学。</p></article><div class="heading"><h2>荣誉</h2></div><p>2025 年国家奖学金</p><p>2024、2025 年人民奖学金一等奖</p><p>2024 年全国大学生数学建模竞赛山东省一等奖</p></section>

@@ -128,9 +128,51 @@ if($('.playlist')){
 }
 if($('.rollout')){
   const video=$('.rollout video')
+  const series=new Map($$('[data-trace]').map(el=>[el.dataset.trace,
+    el.dataset.samples.split(';').map(s=>s.split(',').map(Number))]))
+  let active=$('[data-run][aria-pressed="true"]')?.dataset.run||'ppo'
+  let resume=false, desiredTime=0
   function update(){
-    $('#cursor').setAttribute('transform','translate('+62*video.currentTime+' 0)')
+    const data=series.get(active)
+    const t=Math.min(6,video.currentTime)
+    const [first,second]=data[Math.round(t/6*(data.length-1))]
+    $('#cursor').setAttribute('transform','translate('+60*t+' 0)')
+    const pend=active==='ppo'
+    $('#position').textContent=pend?'摆杆 '+first.toFixed(2)+'°':'前向 '+first.toFixed(2)+' m'
+    $('#secondary').textContent=pend?'力矩 '+second.toFixed(2)+' N·m':'横偏 '+second.toFixed(2)+' cm'
   }
+  function play(){video.play().catch(()=>{})}
+  for(const button of $$('[data-run]'))button.onclick=()=>{
+    if(active===button.dataset.run)return
+    if(video.readyState>=1){
+      desiredTime=video.currentTime
+      resume=!video.paused
+    }
+    active=button.dataset.run
+    for(const tab of $$('[data-run]'))tab.setAttribute('aria-pressed',String(tab===button))
+    $('.rollout').dataset.active=active
+    $('#trace-csv').href='../files/go2/'+active+'.csv'
+    video.poster=button.dataset.poster
+    video.onloadedmetadata=()=>{
+      video.currentTime=desiredTime
+      if(resume)play()
+      video.onloadedmetadata=null
+    }
+    video.src=button.dataset.src
+    video.load()
+  }
+  for(const button of $$('[data-seek]'))button.onclick=()=>{
+    video.currentTime=Number(button.dataset.seek)
+    play()
+  }
+  function frame(){
+    if(video.paused)return
+    update()
+    requestAnimationFrame(frame)
+  }
+  $('.rollout').dataset.active=active
+  video.addEventListener('play',frame)
   video.addEventListener('timeupdate',update)
   video.addEventListener('seeked',update)
+  update()
 }

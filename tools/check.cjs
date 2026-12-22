@@ -113,12 +113,28 @@ const output=process.env.CHECK_DIR
         assert.equal(await page.locator('iframe').count(),1)
         assert.equal(await page.locator('#match-name').textContent(),'全国赛 · 第 5 场')
       }
-      if(file.endsWith('go2_cpg_rl.html')){
+      if(file.endsWith('go2_cpg_rl.html')||file.endsWith('rl_pendulum_cylinder.html')){
+        const go2=file.endsWith('go2_cpg_rl.html')
         const video=page.locator('video')
         await video.evaluate(v=>{v.currentTime=3})
         await page.waitForFunction(()=>document.querySelector('video').readyState>=2)
         assert(await video.evaluate(v=>v.videoWidth===848&&Math.abs(v.duration-6)<.1))
-        await shot('go2-'+width)
+        await page.waitForFunction(()=>document.querySelector('#cursor').getAttribute('transform')==='translate(180 0)')
+        await shot((go2?'go2-':'pendulum-')+width)
+        assert.equal(await page.locator('.trial-table tbody tr').count(),go2?3:7)
+        if(go2){
+          for(const key of ['original','steered','tuned']){
+            await page.locator('[data-run="'+key+'"]').click()
+            await page.waitForFunction(()=>document.querySelector('video').readyState>=2&&Math.abs(document.querySelector('video').currentTime-3)<.1)
+            assert((await page.locator('#trace-csv').getAttribute('href')).endsWith(key+'.csv'))
+            assert.equal(await page.locator('[data-run="'+key+'"]').getAttribute('aria-pressed'),'true')
+          }
+        }else{
+          await page.locator('[data-seek="3.85"]').click()
+          await page.waitForFunction(()=>document.querySelector('video').currentTime>3.85&&!document.querySelector('video').paused)
+        }
+        await page.locator('.trial-table').scrollIntoViewIfNeeded()
+        await shot((go2?'go-table-':'pen-table-')+width)
       }
       if(file==='projects.html'){
         await page.locator('#hero').scrollIntoViewIfNeeded()
